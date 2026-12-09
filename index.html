@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>অগ্রসর একাডেমি | Medha Academy</title>
+<meta name="claude:search" content="A Bangla ed-tech web app with separate student and admin login, a student dashboard with courses, live exams, results and profile, and an admin panel to create exams (AI JSON, manual or written), review handwritten answer sheets and publish lecture sheets. Works like a mobile app with a bottom tab bar and like a dashboard on desktop. Similar to Udvash or 10 Minute School.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#F1F5F9;--card:#fff;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--pri:#2563EB;--org:#F97316;--ok:#16A34A;--bad:#DC2626;--soft:#EFF6FF;--badge:44px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1120;--card:#162033;--ink:#E5ECF6;--mut:#94A3B8;--line:#27375A;--soft:#1B2A4A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1120;--card:#162033;--ink:#E5ECF6;--mut:#94A3B8;--line:#27375A;--soft:#1B2A4A;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hind Siliguri',Inter,system-ui,sans-serif;padding-bottom:calc(84px + var(--badge) + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0F172A;z-index:30}
+h1,h2,h3{font-family:Inter,'Hind Siliguri',sans-serif;margin:0 0 8px;line-height:1.3}
+h2{font-size:1.25rem;margin:26px 0 12px}h3{font-size:1.05rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.mono{font-family:'Roboto Mono',monospace;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0F172A;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.brand{font-family:Inter,'Hind Siliguri',sans-serif;font-weight:700;cursor:pointer;white-space:nowrap}
+.brand small{display:block;font-weight:600;font-size:.62rem;opacity:.7;line-height:1}
+.links{display:none;gap:2px;margin-left:12px;flex:1}
+.links button{background:none;border:0;color:#cbd5e1;font:inherit;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.links button.on,.links button:hover{background:rgba(255,255,255,.12);color:#fff}
+.top select{background:#1E293B;color:#fff;border:1px solid #334155;border-radius:20px;padding:8px 10px;font:inherit;font-size:.85rem;min-height:40px;margin-left:auto;max-width:150px}
+.chip{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:inherit;cursor:pointer;min-height:44px}
+.chip i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--org);display:grid;place-items:center;font-weight:700}
+.chip span{display:none}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:600 .95rem Inter,'Hind Siliguri',sans-serif;cursor:pointer;width:100%}
+.btn.org{background:var(--org)}.btn.ghost{background:transparent;border:1px solid var(--line);color:inherit}.btn.sm{width:auto;min-height:40px}.top .btn.ghost{color:#fff;border-color:#334155}
+.btn.bad{background:var(--bad)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.links button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.g{display:grid;gap:14px;grid-template-columns:1fr}
+.hero{margin-top:16px;border-radius:18px;padding:22px 18px;color:#fff;background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 60%,#2563EB 100%)}
+.hero h1{font-size:1.5rem}.pill{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:2px 12px;font-size:.85rem;margin:0 0 14px}
+.cta{display:grid;gap:10px;margin:8px 0 18px}.cta .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:500 1.4rem 'Roboto Mono',monospace}.stat span{font-size:.75rem;opacity:.85}
+.notice{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;overflow-x:auto;white-space:nowrap}
+.badge{background:var(--org);color:#fff;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:600}
+.badge.free{background:var(--ok)}.badge.paid{background:#7C3AED}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tag{background:var(--soft);color:var(--pri);border-radius:6px;padding:1px 10px;font-size:.85rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:.85rem}
+.cdw{margin:8px 0 12px;color:var(--mut)}.cd{color:var(--org);font-size:1.15rem}
+.ch{margin:-16px -16px 12px;padding:16px;border-radius:14px 14px 0 0;color:#fff}.ch h3{margin:6px 0 0}.ch .badge{background:rgba(255,255,255,.22)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--ok)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ul.f{margin:6px 0 12px;padding-left:18px;color:var(--mut);font-size:.92rem}.price{font:700 1.3rem Inter,'Hind Siliguri',sans-serif;margin:4px 0 10px}
+.res{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.score{font:500 1.1rem 'Roboto Mono',monospace;color:var(--ok)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
+label.fl{display:block;font-size:.88rem;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:200px;font:.85rem 'Roboto Mono',monospace}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.tabs button{min-height:44px;border:1px solid var(--line);background:none;color:inherit;border-radius:10px;font:600 .95rem inherit;cursor:pointer}.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0F172A,#1E3A8A)}.authc{width:100%;max-width:440px}
+.demo{display:grid;gap:8px;margin-top:12px}.fpick{display:block;margin-top:12px;padding:14px;border:2px dashed var(--line);border-radius:12px;background:var(--soft);cursor:pointer;text-align:center;font-weight:600}.fpick input{display:block;margin:8px auto 0;max-width:100%}.link{background:none;border:0;color:var(--pri);font:inherit;cursor:pointer;min-height:44px;width:100%}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:.92rem}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(7,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--badge))}
+.bottom button{background:none;border:0;color:var(--mut);font:600 .66rem Inter,'Hind Siliguri',sans-serif;min-height:56px;cursor:pointer;display:grid;place-items:center;align-content:center}.bottom b{font-size:1.25rem;font-weight:400}.bottom button.on{color:var(--pri)}
+.run{min-height:100vh}.runtop{position:sticky;top:env(safe-area-inset-top,0px);background:#0F172A;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}.tm{font-size:1.3rem;color:#FDBA74}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;min-height:48px}.opt span{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none}
+.opt.sel{border-color:var(--pri);background:var(--soft)}.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.12)}.opt.no{border-color:var(--bad);background:rgba(220,38,38,.1)}
+.x{font-size:.92rem;color:var(--mut);margin-top:8px}.qn{color:var(--mut);margin:0 0 6px}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.65);display:grid;place-items:center;padding:16px;z-index:40;overflow:auto}.modal .card{width:100%;max-width:420px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:24px;z-index:50;font-size:.92rem;max-width:90%;text-align:center}
+.av{width:64px;height:64px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font:700 1.6rem Inter,sans-serif}
+@media(min-width:900px){body{padding-bottom:calc(24px + var(--badge))}.bottom{display:none}.links{display:flex}.top select{margin-left:0}.chip span{display:inline}.g{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.cta{grid-template-columns:auto auto;justify-content:start}.hero{padding:32px}.hero h1{font-size:2rem}.top .wrap>.btn{margin-left:0}.btn{width:auto}.btn.blk{width:100%}.stats{max-width:620px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.brand{display:flex;align-items:center;gap:8px}
+.lg{width:34px;height:34px;border-radius:9px;object-fit:cover;background:var(--org);color:#fff;display:grid;place-items:center;font:700 1rem Inter,'Hind Siliguri',sans-serif;font-style:normal;flex:none}
+.auth .lg{width:56px;height:56px;font-size:1.6rem;margin-bottom:10px}
+.modal.top{place-items:start center}.modal .card.w{max-width:720px;margin:auto}
+textarea.sm{min-height:90px;font:inherit}
+.info b{font-size:.98rem}.wq{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}.thumbs.big{grid-template-columns:1fr}
+.th{position:relative}.th img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.th button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(15,23,42,.8);color:#fff;cursor:pointer}
+.al{display:grid;place-items:center;text-decoration:none}
+.cg{margin-left:auto;background:#1E293B;color:#fff;border:1px solid #334155;border-radius:20px;padding:6px 12px;font-size:.8rem;white-space:nowrap}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CLS=['Class 9','Class 10 (SSC)','HSC 1st Year','HSC 2nd Year'],GRP=['Science','Commerce','Arts'];
+const SEC={SSC:{n:'SSC সেক্টর (৯ম–১০ম)',cls:[CLS[0],CLS[1]],subs:['বাংলা','ইংরেজি','গণিত','উচ্চতর গণিত','পদার্থবিজ্ঞান','রসায়ন','জীববিজ্ঞান','ICT','সাধারণ বিজ্ঞান']},
+HSC:{n:'HSC সেক্টর (১ম–২য় বর্ষ)',cls:[CLS[2],CLS[3]],subs:['পদার্থবিজ্ঞান ১ম পত্র','পদার্থবিজ্ঞান ২য় পত্র','রসায়ন ১ম পত্র','রসায়ন ২য় পত্র','জীববিজ্ঞান ১ম পত্র','জীববিজ্ঞান ২য় পত্র','উচ্চতর গণিত ১ম পত্র','উচ্চতর গণিত ২য় পত্র','ICT','বাংলা','ইংরেজি']}};
+const secOf=c=>CLS.indexOf(c)<2?'SSC':'HSC',ALLSUBS=[...new Set([...SEC.SSC.subs,...SEC.HSC.subs])];
+const mem={},$=s=>document.querySelector(s),val=i=>($('#'+i)||{}).value||'';
+const store={get(k){try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return mem[k]??null},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),p2=n=>String(n).padStart(2,'0');
+const fmt=ms=>{const s=Math.floor(Math.max(0,ms)/1000);return p2(Math.floor(s/3600))+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
+const midnight=()=>{const d=new Date();d.setHours(24,0,0,0);return d.getTime()};
+function seed(){const d=new Date().toISOString().slice(0,10);return{
+admin:{setup:false,name:'',user:'',pw:'',desig:'অ্যাডমিন / ইন্সট্রাক্টর',inst:'অগ্রসর একাডেমি (Medha Academy)',email:''},
+users:[],
+courses:[
+{id:'c1',t:'SSC গণিত সম্পূর্ণ কোর্স',cls:CLS[1],batch:'SSC 2026',price:1500,g:['#2563EB','#0F172A'],f:['৪০টি লাইভ ক্লাস','সাপ্তাহিক মডেল টেস্ট','লেকচার নোট PDF']},
+{id:'c2',t:'SSC পদার্থবিজ্ঞান ক্র্যাশ',cls:CLS[1],batch:'SSC 2026',price:1200,g:['#7C3AED','#1E1B4B'],f:['২৫টি ক্লাস','অধ্যায়ভিত্তিক কুইজ']},
+{id:'c3',t:'HSC ICT অ্যাকাডেমিক',cls:CLS[2],batch:'HSC 2027',price:1800,g:['#0891B2','#0F172A'],f:['৫০টি লাইভ ক্লাস','প্রোগ্রামিং প্র্যাকটিস','মডেল টেস্ট']},
+{id:'c4',t:'Class 9 ইংরেজি ফাউন্ডেশন',cls:CLS[0],batch:'Class 9',price:900,g:['#EA580C','#7C2D12'],f:['২০টি ক্লাস','গ্রামার ড্রিল']}],
+enrol:{},
+exams:[
+{id:'e1',title:'গণিত মডেল টেস্ট ০১',subject:'গণিত',dur:10,free:true,cid:'c1',cls:CLS[1],qs:[
+{q:'২x + ৩ = ১১ হলে x এর মান কত?',o:['২','৩','৪','৫'],a:2,x:'২x = ৮, তাই x = ৪।'},
+{q:'ত্রিভুজের তিন কোণের সমষ্টি কত?',o:['৯০°','১৮০°','২৭০°','৩৬০°'],a:1,x:'যেকোনো ত্রিভুজের কোণত্রয়ের সমষ্টি ১৮০°।'},
+{q:'২০০ এর ১৫% কত?',o:['২০','৩০','৪০','৫০'],a:1,x:'২০০ × ১৫/১০০ = ৩০।'}]},
+{id:'e2',title:'ICT অধ্যায় ১ কুইজ',subject:'ICT',dur:10,free:false,cid:'c3',cls:CLS[2],qs:[
+{q:'HTML এর পূর্ণরূপ কী?',o:['Hyper Text Markup Language','High Text Machine Language','Hyper Tool Mark Language','None'],a:0,x:'HTML = Hyper Text Markup Language।'},
+{q:'বাইনারি সংখ্যা পদ্ধতির ভিত্তি কত?',o:['২','৮','১০','১৬'],a:0,x:'বাইনারিতে শুধু ০ ও ১ থাকে, ভিত্তি ২।'},
+{q:'১ বাইট = কত বিট?',o:['৪','৮','১৬','৩২'],a:1,x:'১ বাইট = ৮ বিট।'}]}],
+results:[],pays:[]}}
+let db=store.get('ma_db')||seed();const save=()=>store.set('ma_db',db);
+(function(){const DEMO=['01711000001','01711000002'],dids=db.users.filter(u=>DEMO.includes(u.ct)).map(u=>u.id);db.users=db.users.filter(u=>!DEMO.includes(u.ct));dids.forEach(i=>{if(db.enrol)delete db.enrol[i]});
+if(!db.admin||!db.admin.setup)db.admin={setup:false,name:'',user:'',pw:'',desig:'অ্যাডমিন / ইন্সট্রাক্টর',inst:'অগ্রসর একাডেমি (Medha Academy)',email:''};
+db.brand=db.brand||{name:'অগ্রসর একাডেমি',sub:'Medha Academy',logo:''};const tmr=new Date(Date.now()+864e5).toISOString().slice(0,10);
+db.lect=db.lect||[];db.routine=db.routine||[{id:'r1',cls:CLS[1],grp:'Science',type:'ক্লাস',title:'গণিত লাইভ ক্লাস',d:tmr,t:'19:00',note:'অধ্যায় ৩: বীজগণিত'},{id:'r2',cls:CLS[2],grp:'Science',type:'পরীক্ষা',title:'ICT অধ্যায় ১ কুইজ',d:tmr,t:'20:00',note:''}];
+db.promos=db.promos||[{code:'MEDHA100',type:'fix',v:100,tag:'স্পেশাল ছাড়'},{code:'EID20',type:'pct',v:20,tag:'ঈদ অফার'}];
+db.cfg=db.cfg||{bkash:'01700000000',nagad:'01800000000',auto:'approved'};
+db.courses.forEach(c=>{c.grp=c.grp||'All'});db.exams.forEach(e=>{e.grp=e.grp||'All'});db.lect.forEach(l=>{l.grp=l.grp||'All'});db.pays.forEach(x=>{x.status=x.status||'approved'});
+db.courses.forEach(c=>{if(c.sub===undefined)c.sub=ALLSUBS.find(x=>c.t.includes(x))||''});
+db.exams.forEach(e=>{e.type=e.type||'mcq';e.status=e.status||'live';e.boost=e.boost||0;e.wm=e.wm||0})})();save();
+const S={view:'home',tab:'student',mode:'login',atab:'import',cls:null,run:null,rv:null,pay:null};
+function cur(){const s=store.get('ma_sess');if(!s)return null;if(s.role==='admin')return db.admin&&db.admin.setup?{...db.admin,role:'admin'}:null;const u=db.users.find(x=>x.id===s.id);return u?{...u,role:'student'}:null}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const sec=(t,b)=>`<section><h2>${t}</h2>${b}</section>`,init=n=>[...String(n).trim()][0]||'?';
+const gOk=(o,u)=>o.cls===u.cls&&(!o.grp||o.grp==='All'||o.grp===u.grp),enr=u=>db.enrol[u.id]||[],isEnr=(u,c)=>enr(u).some(x=>x.cid===c);
+Object.assign(S,{dr:{},mq:[],cm:'ai',ls:{sec:'SSC',cls:CLS[0]},fs:'',fj:'',pv:null,ln:null});
+const logoEl=()=>db.brand.logo?`<img class="lg" alt="" src="${db.brand.logo}">`:`<i class="lg">${esc(init(db.brand.name))}</i>`;
+const fin=r=>r.score+(r.w&&r.w.got!=null?r.w.got:0),pend=r=>!!(r.w&&r.w.got==null),pct=r=>r.total?fin(r)/r.total:0;
+const tot=e=>(e.type==='written'?0:e.qs.reduce((a,q)=>a+(q.m||1),0))+((e.type==='mcq'||!e.type)?0:(e.wm||0));
+const isLive=e=>e.status==='draft'?false:e.status==='sched'?(Date.now()>=e.st&&(!e.en||Date.now()<e.en)):true;
+const typeLbl=t=>({mcq:'MCQ',written:'রিটেন',both:'MCQ + রিটেন'}[t||'mcq']),fd=t=>new Date(t).toLocaleString('bn-BD',{dateStyle:'short',timeStyle:'short'});
+const stLbl=e=>e.status==='draft'?'বন্ধ (Draft)':e.status==='sched'?'শিডিউল: '+fd(e.st)+(e.en?' – '+fd(e.en):''):'লাইভ';
+function rankN(r){const e=db.exams.find(x=>x.id===r.eid),pe=db.results.filter(x=>x.eid===r.eid&&!pend(x)),p=pct(r);if(p>=1)return 1;
+const real=1+pe.filter(x=>pct(x)>p).length,b=e?e.boost||0:0;if(b<=0)return real;return Math.max(2,1+Math.round((1-p)*(pe.length+b-1)))}
+const pool=r=>{const e=db.exams.find(x=>x.id===r.eid);return db.results.filter(x=>x.eid===r.eid&&!pend(x)).length+(e?e.boost||0:0)};
+const ord=n=>n===1?'১ম':n===2?'২য়':n===3?'৩য়':n===4?'৪র্থ':n<=10?bn(n)+'ম':bn(n)+'তম';
+const rk=r=>pend(r)?'মূল্যায়নাধীন':ord(rankN(r))+' ('+bn(pool(r))+' জনের মধ্যে)';
+const bestRk=rs=>{const l=rs.filter(r=>!pend(r));return l.length?ord(Math.min(...l.map(rankN))):'—'};
+const pass=(c,x)=>(!S.fs||secOf(c)===S.fs)&&(!S.fj||x===S.fj);
+function setSec(v){S.fs=v;S.fj='';if(v&&S.cls&&secOf(S.cls)!==v)S.cls=SEC[v].cls[0];render()}
+function fbar(){const st=(cur()||{}).role==='student',subs=S.fs?SEC[S.fs].subs:ALLSUBS,sj=`<select aria-label="বিষয়" onchange="S.fj=this.value;render()"><option value="">সব বিষয়</option>${subs.map(x=>`<option ${S.fj===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+if(st)return `<div style="margin:12px 0 0">${sj}</div>`;
+return `<div class="two" style="margin:12px 0 0"><select aria-label="সেক্টর" onchange="setSec(this.value)"><option value="">সব সেক্টর</option>${Object.keys(SEC).map(k=>`<option value="${k}" ${S.fs===k?'selected':''}>${SEC[k].n}</option>`).join('')}</select>${sj}</div>`}
+const typeset=el=>{try{const e=el||document.getElementById('app');if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear&&MathJax.typesetClear([e]);MathJax.typesetPromise([e]).catch(()=>{})}}catch(x){}};
+const MT=[['x²','$x^{2}$',4],['√','$\\sqrt{}$',7],['a/b','$\\frac{}{}$',7],['π','$\\pi$'],['θ','$\\theta$'],['xₙ','$x_{n}$',4],['∫','$\\int_{a}^{b}$'],['Σ','$\\sum_{i=1}^{n}$'],['≤','$\\leq$'],['×','$\\times$'],['°','$^{\\circ}$']];
+let LF=null;document.addEventListener('focusin',e=>{if(/^(m_|d_wq)/.test(e.target.id||''))LF=e.target});
+function ins(i){const t=MT[i][1],b=MT[i][2],f=LF&&document.body.contains(LF)?LF:$('#m_q');if(!f)return;const a=f.selectionStart==null?f.value.length:f.selectionStart,z=f.selectionEnd==null?a:f.selectionEnd;f.value=f.value.slice(0,a)+t+f.value.slice(z);const q=a+(b==null?t.length:b);f.focus();f.setSelectionRange(q,q);f.dispatchEvent(new Event('input'))}
+const mtool=()=>`<div class="chips" style="margin:6px 0 2px">${MT.map((m,i)=>`<button type="button" class="btn ghost sm" style="min-height:40px;padding:0 12px" onpointerdown="event.preventDefault()" onclick="ins(${i})">${m[0]}</button>`).join('')}</div><p class="x" style="margin:0 0 4px">সূত্র $...$ এর ভেতরে লিখুন, যেমন $\\frac{a}{b}$</p>`;
+function mpv(){const d=$('#m_pv');if(!d)return;const v=val('m_q');d.style.display=v.includes('$')?'block':'none';d.textContent=v;typeset(d)}
+function readImg(f,mx=1000,q=.6,mt='image/jpeg'){return new Promise(res=>{const fr=new FileReader();fr.onerror=()=>res('');fr.onload=()=>{const im=new Image();im.onerror=()=>res('');im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL(mt,q))};im.src=fr.result};fr.readAsDataURL(f)})}
+/* ---------- auth ---------- */
+function login(s){store.set('ma_sess',s);S.view='home';S.cls=null;S.fs='';S.fj='';render()}
+function logout(){store.set('ma_sess',null);S.run=null;render()}
+function doLogin(){const c=val('f_ct').trim(),pw=val('f_pw'),u=db.users.find(x=>x.ct===c&&x.pw===pw);u?login({role:'student',id:u.id}):toast('ফোন/ইমেইল বা পাসওয়ার্ড ভুল হয়েছে')}
+function doSignup(){const n=val('f_name').trim(),c=val('f_ct').trim(),pw=val('f_pw');
+if(!n||!c||pw.length<4)return toast('নাম, ফোন/ইমেইল ও কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন');
+if(db.users.some(x=>x.ct===c))return toast('এই ফোন/ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে');
+let k=1001;while(db.users.some(x=>x.id==='STD-2026-'+k))k++;
+const u={id:'STD-2026-'+k,name:n,ct:c,pw,cls:val('f_cls'),grp:val('f_grp'),sch:val('f_sch').trim(),joined:new Date().toISOString().slice(0,10)};db.users.push(u);save();login({role:'student',id:u.id})}
+function adminLogin(){if(db.admin.setup&&val('a_u').trim()===db.admin.user&&val('a_p')===db.admin.pw)login({role:'admin'});else toast('অ্যাডমিন ইউজারনেম বা পাসওয়ার্ড ভুল')}
+function adminSetup(){if(db.admin.setup)return toast('অ্যাডমিন অ্যাকাউন্ট আগেই তৈরি হয়েছে');const n=val('s_n').trim(),u=val('s_u').trim(),p=val('s_p'),p2=val('s_p2');
+if(!n||!u)return toast('নাম ও ইউজারনেম দিন');if(p.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');if(p!==p2)return toast('পাসওয়ার্ড দুটি মেলেনি');
+Object.assign(db.admin,{setup:true,name:n,user:u,pw:p});save();login({role:'admin'})}
+function authView(){const st=S.tab==='student',su=S.mode==='signup';
+return `<div class="auth"><div class="card authc">${logoEl()}<h1>${esc(db.brand.name)}</h1><p class="mut">${esc(db.brand.sub)} — লগইন করে শুরু করুন</p>
+<div class="tabs"><button class="${st?'on':''}" onclick="S.tab='student';render()">শিক্ষার্থী</button><button class="${st?'':'on'}" onclick="S.tab='admin';render()">অ্যাডমিন / টিচার</button></div>
+${st?`${su?`<label class="fl">পূর্ণ নাম</label><input id="f_name">`:''}
+<label class="fl">ফোন নম্বর বা ইমেইল</label><input id="f_ct" autocomplete="username">
+<label class="fl">পাসওয়ার্ড</label><input id="f_pw" type="password" autocomplete="current-password">
+${su?`<label class="fl">শ্রেণি</label><select id="f_cls">${CLS.map(c=>`<option>${c}</option>`).join('')}</select><label class="fl">বিভাগ</label><select id="f_grp">${GRP.map(c=>`<option>${c}</option>`).join('')}</select><label class="fl">স্কুল / কলেজের নাম (ঐচ্ছিক)</label><input id="f_sch">`:''}
+<div style="margin-top:14px"><button class="btn blk" onclick="${su?'doSignup()':'doLogin()'}">${su?'রেজিস্ট্রেশন করুন':'লগইন করুন'}</button></div>
+<button class="link" onclick="S.mode='${su?'login':'signup'}';render()">${su?'আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন':'নতুন অ্যাকাউন্ট খুলুন'}</button>`
+:db.admin.setup?`<label class="fl">অ্যাডমিন ইউজারনেম</label><input id="a_u" autocomplete="username"><label class="fl">পাসওয়ার্ড</label><input id="a_p" type="password" autocomplete="current-password">
+<div style="margin-top:14px"><button class="btn blk" onclick="adminLogin()">অ্যাডমিন লগইন</button></div>`
+:`<p class="mut" style="margin-top:12px">প্রথমবার ব্যবহার: অ্যাডমিন অ্যাকাউন্ট তৈরি করুন। এরপর শুধু এই তথ্য দিয়েই অ্যাডমিন প্যানেলে ঢোকা যাবে।</p>
+<label class="fl">আপনার নাম</label><input id="s_n"><label class="fl">ইউজারনেম</label><input id="s_u" autocomplete="username"><label class="fl">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="s_p" type="password" autocomplete="new-password"><label class="fl">পাসওয়ার্ড আবার দিন</label><input id="s_p2" type="password" autocomplete="new-password">
+<div style="margin-top:14px"><button class="btn blk" onclick="adminSetup()">অ্যাডমিন অ্যাকাউন্ট তৈরি করুন</button></div>`}
+</div></div>`}
+/* ---------- shell ---------- */
+const NAV=[['home','🏠','হোম','হোম'],['courses','📚','আমার কোর্স','কোর্স'],['exams','📝','পরীক্ষা ও কুইজ','পরীক্ষা'],['routine','🗓️','রুটিন (Class Routine)','রুটিন'],['results','🏆','ফলাফল','ফলাফল'],['lect','📄','লেকচার শিট','লেকচার'],['profile','👤','প্রোফাইল','প্রোফাইল']];
+function go(v){S.view=v;render();scrollTo(0,0)}
+function chrome(u,body){const a=u.role==='admin';
+return `<header class="top"><div class="wrap"><div class="brand" onclick="go('home')">${logoEl()}<span>${esc(db.brand.name)}<small>${esc(db.brand.sub)}</small></span></div>
+<nav class="links">${a?'':NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')">${n[2]}</button>`).join('')}</nav>
+${a?'<span style="flex:1"></span>':`<span class="cg">${esc(u.cls)} · ${esc(u.grp)}</span>`}
+<button class="chip" onclick="${a?"S.atab='profile';render()":"go('profile')"}"><i>${esc(init(u.name))}</i><span>${esc(u.name)}</span></button><button class="btn ghost sm" onclick="logout()">লগআউট</button></div></header>
+<main class="wrap">${body}</main>
+${a?'':`<nav class="bottom">${NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[3]}</button>`).join('')}</nav>`}${S.pay?payView(u):''}${S.pv?pvView():''}${S.ln?lnView():''}`}
+/* ---------- student cards ---------- */
+function examCard(e,u){const d=db.results.find(r=>r.sid===u.id&&r.eid===e.id);
+return `<div class="card"><div class="row"><span class="tag">${esc(e.subject)}</span><span class="badge ${e.free?'free':'paid'}">${e.free?'Free':'Paid'}</span></div><h3>${esc(e.title)}</h3>
+<div class="chips"><span>${typeLbl(e.type)}</span>${e.type!=='written'?`<span>প্রশ্ন ${bn(e.qs.length)}</span>`:''}<span>সময় ${bn(e.dur)} মিনিট</span><span>নম্বর ${bn(tot(e))}</span></div>
+<div class="cdw">আজকের জন্য বাকি <b class="cd mono" data-end="${e.status==='sched'&&e.en?e.en:midnight()}"></b></div>
+${d?`<button class="btn blk" onclick="openRv('${d.id}')">ফলাফল দেখুন</button>`:`<button class="btn org blk" onclick="startExam('${e.id}')">পরীক্ষা শুরু করুন (Start Exam) →</button>`}</div>`}
+const liveExams=u=>{const l=db.exams.filter(e=>gOk(e,u)&&isLive(e)&&pass(e.cls,e.subject));return l.length?`<div class="g">${l.map(e=>examCard(e,u)).join('')}</div>`:`<div class="empty">${esc(S.cls)} শ্রেণির জন্য এখন কোনো লাইভ পরীক্ষা নেই।</div>`};
+function myCourses(u){const l=enr(u).map(x=>({x,c:db.courses.find(c=>c.id===x.cid)})).filter(o=>o.c&&gOk(o.c,u)&&pass(o.c.cls,o.c.sub));
+return l.length?`<div class="g">${l.map(({x,c})=>`<div class="card"><div class="ch" style="background:linear-gradient(135deg,${c.g[0]},${c.g[1]})"><div class="row"><span class="badge">${esc(c.batch)}</span><span class="badge">এনরোলড ✓</span></div><h3>${esc(c.t)}</h3></div>
+<div class="row"><span class="mut">অগ্রগতি</span><b class="mono">${bn(x.p)}%</b></div><div class="bar"><i style="width:${x.p}%"></i></div>
+<div class="two"><button class="btn blk" onclick="classGo('${c.id}')">ক্লাস করুন</button><button class="btn ghost blk" onclick="lectGo('${c.id}')">লেকচার নোট</button></div></div>`).join('')}</div>`:`<div class="empty">এখনো কোনো কোর্সে ভর্তি হননি। নিচ থেকে একটি কোর্স বেছে নিন।</div>`}
+function market(u){const l=db.courses.filter(c=>gOk(c,u)&&!isEnr(u,c.id)&&pass(c.cls,c.sub));
+return l.length?`<div class="g">${l.map(c=>`<div class="card"><span class="tag">${esc(c.batch)}</span><h3 style="margin-top:8px">${esc(c.t)}</h3><ul class="f">${c.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="price">৳${bn(c.price.toLocaleString('en-US'))}</div>${db.pays.some(x=>x.sid===u.id&&x.cid===c.id&&x.status==='pending')?'<button class="btn ghost blk" disabled>⏳ পেমেন্ট যাচাই চলছে</button>':`<button class="btn org blk" onclick="S.pay={cid:'${c.id}'};render()">এনরোল করুন (bKash / Nagad)</button>`}</div>`).join('')}</div>`:`<div class="empty">${esc(S.cls)} শ্রেণিতে নতুন কোনো কোর্স নেই।</div>`}
+function results(u,n){const l=db.results.filter(r=>r.sid===u.id).sort((a,b)=>b.at-a.at).slice(0,n);
+return l.length?`<div class="g">${l.map(r=>`<div class="card"><h3>${esc(r.title)}</h3><div class="res"><span class="score">${bn(fin(r))}/${bn(r.total)}</span><span>🏆 মেরিট: ${esc(rk(r))}</span></div><div style="margin-top:10px"><button class="btn ghost blk" onclick="openRv('${r.id}')">বিস্তারিত উত্তরপত্র ও ব্যাখ্যা দেখুন</button></div></div>`).join('')}</div>`:`<div class="empty">এখনো কোনো পরীক্ষা দেননি। একটি লাইভ পরীক্ষা দিয়ে শুরু করুন।</div>`}
+function home(u){const rs=db.results.filter(r=>r.sid===u.id),best=bestRk(rs);
+return `<div class="hero"><h1>স্বাগতম, ${esc(u.name)}! 👋</h1><span class="pill">${esc(u.id)} · ${esc(u.cls)} · ${esc(u.grp)}</span>
+<div class="cta"><button class="btn org" onclick="go('exams')">লাইভ পরীক্ষায় অংশ নিন</button><button class="btn ghost" onclick="go('courses')">কোর্সসমূহ দেখুন</button></div>
+<div class="stats"><div class="stat"><b>${bn(enr(u).length)}</b><span>এনরোলড কোর্স</span></div><div class="stat"><b>${bn(rs.length)}</b><span>সম্পন্ন পরীক্ষা</span></div><div class="stat"><b>${best}</b><span>সেরা মেরিট পজিশন</span></div></div></div>
+<div class="notice"><span class="badge">📢 নোটিশ</span><span>আজকের লাইভ পরীক্ষা চলছে — রাত ১২টার আগে শেষ করুন। সাপ্তাহিক মডেল টেস্ট প্রতি শুক্রবার।</span></div>
+${sec('আজকের লাইভ পরীক্ষা',liveExams(u))}${sec('আমার ব্যাচ ও কোর্স',myCourses(u))}${sec('নতুন কোর্সে ভর্তি হন',market(u))}${sec('সাম্প্রতিক ফলাফল',results(u,2))}`}
+function classGo(cid){const x=enr(cur()).find(o=>o.cid===cid);x.p=Math.min(100,x.p+10);save();toast('ক্লাস সম্পন্ন — অগ্রগতি বাড়ল');render()}
+/* ---------- payment ---------- */
+const tk=n=>'৳'+bn(Number(n).toLocaleString('en-US'));
+const PST={pending:['⏳ পেন্ডিং',''],approved:['✓ অনুমোদিত','free'],rejected:['✕ বাতিল','']};
+const findPromo=c=>c?db.promos.find(p=>p.code.toLowerCase()===String(c).trim().toLowerCase()):null;
+const payAmt=(c,p)=>p?Math.max(0,p.type==='pct'?Math.round(c.price*(100-p.v)/100):c.price-p.v):c.price;
+function payGrab(){if(!S.pay)return;['p_m','p_n','p_t','p_c'].forEach(i=>{const e=$('#'+i);if(e)S.pay[i]=e.value})}
+function applyPromo(){payGrab();const p=findPromo(S.pay.p_c);S.pay.promo=p?p.code:null;toast(p?'প্রোমো কোড প্রয়োগ হয়েছে ✓':'প্রোমো কোডটি সঠিক নয়');render()}
+function payView(u){const c=db.courses.find(x=>x.id===S.pay.cid),pr=findPromo(S.pay.promo),amt=payAmt(c,pr),m=S.pay.p_m||'bKash',no=m==='Nagad'?db.cfg.nagad:db.cfg.bkash;
+return `<div class="modal"><div class="card"><div class="row"><h3 style="margin:0">পেমেন্ট গেটওয়ে</h3><span class="badge">🔒 Secure</span></div><p style="margin:6px 0"><b>${esc(c.t)}</b></p>
+<div class="row"><span class="mut">মূল মূল্য</span><b class="mono" style="${pr?'text-decoration:line-through':''}">${tk(c.price)}</b></div>
+<label class="fl">প্রোমো / ডিসকাউন্ট কোড (Promo Code)</label><div class="two" style="grid-template-columns:2fr 1fr"><input id="p_c" value="${esc(S.pay.p_c||'')}" placeholder="MEDHA100"><button class="btn ghost blk" onclick="applyPromo()">Apply</button></div>
+${pr?`<p class="x" style="color:var(--ok)">🎉 ${esc(pr.tag||'ছাড় প্রযোজ্য')} — ${pr.type==='pct'?bn(pr.v)+'%':tk(pr.v)} ছাড়</p>`:''}
+<div class="row" style="margin-top:8px"><span>পরিশোধযোগ্য</span><span class="price" style="margin:0">${tk(amt)}</span></div>
+<label class="fl">পেমেন্ট মাধ্যম</label><select id="p_m" onchange="payGrab();render()"><option ${m==='bKash'?'selected':''}>bKash</option><option ${m==='Nagad'?'selected':''}>Nagad</option></select>
+${amt>0?`<div class="wq">${esc(m)} (Send Money) নম্বর <b class="mono">${esc(no)}</b> এ ${tk(amt)} পাঠিয়ে নিচের তথ্য দিন।</div>
+<label class="fl">প্রেরকের মোবাইল নম্বর (Sender Number)</label><input id="p_n" inputmode="numeric" placeholder="01XXXXXXXXX" value="${esc(S.pay.p_n||'')}">
+<label class="fl">Transaction ID (TrxID)</label><input id="p_t" placeholder="যেমন 8N7A6D5X" value="${esc(S.pay.p_t||'')}">`:'<div class="wq">১০০% ছাড় — কোনো পেমেন্ট লাগবে না।</div>'}
+<div class="two" style="margin-top:14px"><button class="btn ghost blk" onclick="S.pay=null;render()">বাতিল</button><button class="btn org blk" onclick="confirmPay()">পেমেন্ট নিশ্চিত করুন</button></div></div></div>`}
+function confirmPay(){payGrab();const u=cur(),c=db.courses.find(x=>x.id===S.pay.cid),pr=findPromo(S.pay.promo),amt=payAmt(c,pr);
+if(amt>0){if(!/^01\d{9}$/.test((S.pay.p_n||'').trim()))return toast('সঠিক ১১ ডিজিটের নম্বর দিন');if((S.pay.p_t||'').trim().length<6)return toast('Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে')}
+const ok=amt===0||db.cfg.auto==='approved';
+db.pays.push({id:'PAY'+Date.now(),sid:u.id,cid:c.id,t:c.t,amt,orig:c.price,promo:pr?pr.code:'',m:S.pay.p_m||'bKash',from:(S.pay.p_n||'').trim(),trx:(S.pay.p_t||'').trim(),at:Date.now(),status:ok?'approved':'pending'});
+if(ok&&!isEnr(u,c.id))(db.enrol[u.id]=db.enrol[u.id]||[]).push({cid:c.id,p:0});
+save();S.pay=null;toast(ok?'এনরোলমেন্ট সফল হয়েছে':'পেমেন্ট জমা হয়েছে — অ্যাডমিন যাচাইয়ের পর কোর্স চালু হবে');render()}
+const receipts=ps=>ps.length?`<div class="g">${ps.slice().sort((a,b)=>b.at-a.at).map(p=>{const st=PST[p.status||'approved'];return `<div class="card"><div class="row"><b>${esc(p.t)}</b><span class="badge ${st[1]}">${st[0]}</span></div><div class="res"><span class="score">${tk(p.amt)}</span><span>${esc(p.m)}</span></div><p class="mut mono" style="margin:6px 0 0">রসিদ: ${esc(p.id)}${p.trx?'<br>TrxID: '+esc(p.trx):''}${p.promo?'<br>প্রোমো: '+esc(p.promo)+' (মূল '+tk(p.orig||p.amt)+')':''}<br>${esc(new Date(p.at).toLocaleString('bn-BD'))}</p></div>`}).join('')}</div>`:'<div class="empty">কোনো পেমেন্ট নেই।</div>';
+function routineView(u){const td=new Date().toISOString().slice(0,10),l=db.routine.filter(r=>gOk(r,u)).sort((a,b)=>((a.d||'')+(a.t||'')).localeCompare((b.d||'')+(b.t||'')));
+return l.length?`<div class="g">${l.map(r=>`<div class="card" style="${r.d&&r.d<td?'opacity:.6':''}"><div class="row"><span class="tag">${esc(r.type)}</span>${r.d===td?'<span class="badge">আজ</span>':''}</div><h3>${esc(r.title)}</h3><p class="mut" style="margin:0">📅 ${r.d?esc(new Date(r.d).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})):'—'}${r.t?' · ⏰ '+esc(bn(r.t)):''}</p>${r.note?`<p class="x">${esc(r.note)}</p>`:''}</div>`).join('')}</div>`:`<div class="empty">${esc(u.cls)} · ${esc(u.grp)} এর জন্য এখনো কোনো রুটিন নেই।</div>`}
+/* ---------- exam runner ---------- */
+function startExam(id){const u=cur(),e=db.exams.find(x=>x.id===id);if(!gOk(e,u))return toast('এই পরীক্ষা আপনার শ্রেণি/গ্রুপের জন্য নয়');if(!e.free&&e.cid&&!isEnr(u,e.cid)){S.pay={cid:e.cid};toast('এই পরীক্ষার জন্য কোর্সে এনরোল করতে হবে');return render()}
+S.run={e,a:[],imgs:[],end:Date.now()+e.dur*60000};render();scrollTo(0,0)}
+function pick(i,k){S.run.a[i]=k;document.querySelectorAll('[data-q="'+i+'"] .opt').forEach((o,j)=>o.classList.toggle('sel',j===k))}
+const thumbs=()=>S.run.imgs.map((d,i)=>`<div class="th"><img alt="পৃষ্ঠা ${bn(i+1)}" src="${d}"><button onclick="rmImg(${i})" aria-label="মুছুন">✕</button></div>`).join('');
+function addImgs(inp){Promise.all([...inp.files].map(f=>readImg(f))).then(l=>{S.run.imgs.push(...l.filter(Boolean));$('#thumbs').innerHTML=thumbs();inp.value=''})}
+function rmImg(i){S.run.imgs.splice(i,1);$('#thumbs').innerHTML=thumbs()}
+function runView(){const r=S.run,e=r.e,u=cur();
+return `<div class="run"><div class="runtop"><b>${esc(e.title)}</b><span class="mono tm tmr"></span></div><div class="wrap" style="padding-top:16px">
+<div class="card info"><div class="two"><div><span class="mut">শিক্ষার্থী</span><br><b>${esc(u.name)}</b></div><div><span class="mut">আইডি</span><br><b class="mono">${esc(u.id)}</b></div><div><span class="mut">শ্রেণি ও বিষয়</span><br><b>${esc(e.cls)} · ${esc(e.subject)}</b></div><div><span class="mut">মোট নম্বর</span><br><b class="mono">${bn(tot(e))}</b></div></div><div class="row" style="margin:10px 0 0"><span class="mut">⏱ বাকি সময়</span><b class="mono tm tmr"></b></div></div>
+${e.type!=='written'?e.qs.map((q,i)=>`<div class="card" data-q="${i}" style="margin-top:12px"><p class="qn">${bn(i+1)}. · নম্বর ${bn(q.m||1)}</p><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${r.a[i]===k?'sel':''}" onclick="pick(${i},${k})"><span>${'কখগঘ'[k]||k+1}</span>${esc(o)}</div>`).join('')}</div>`).join(''):''}
+${e.type!=='mcq'?`<div class="card" style="margin-top:12px"><h3>রিটেন অংশ (নম্বর ${bn(e.wm)})</h3><div class="wq">${esc(e.wq)}</div><label class="fl">খাতার ছবি তুলে আপলোড করুন (ক্যামেরা)</label><input type="file" accept="image/*" capture="environment" onchange="addImgs(this)"><label class="fl">অথবা গ্যালারি থেকে একাধিক ছবি বাছুন</label><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div id="thumbs" class="thumbs">${thumbs()}</div></div>`:''}
+<div style="margin:16px 0 24px"><button class="btn org blk" onclick="submitExam()">পরীক্ষা জমা দিন (Submit Exam)</button></div></div></div>`}
+function submitExam(force){const r=S.run,u=cur();if(!r)return;const e=r.e;
+if(e.type==='written'&&!r.imgs.length&&force!==true)return toast('খাতার অন্তত একটি ছবি আপলোড করুন');
+let sc=0;if(e.type!=='written')e.qs.forEach((q,i)=>{if(r.a[i]===q.a)sc+=q.m||1});
+const res={id:'R'+Date.now(),sid:u.id,eid:e.id,title:e.title,score:sc,total:tot(e),ans:r.a,qs:e.type==='written'?[]:e.qs,at:Date.now()};
+if(e.type!=='mcq')res.w={max:e.wm,q:e.wq,imgs:r.imgs,got:null,fb:''};
+db.results.push(res);save();S.run=null;S.rv=res.id;S.view='review';render();scrollTo(0,0)}
+function openRv(id){S.rv=id;go('review')}
+function review(u){const r=db.results.find(x=>x.id===S.rv&&x.sid===u.id);if(!r)return `<div class="empty">উত্তরপত্র পাওয়া যায়নি।</div>`;
+return `<h2>${esc(r.title)}</h2><div class="card"><div class="res"><span class="score">${bn(fin(r))}/${bn(r.total)}</span><span>🏆 মেরিট: ${esc(rk(r))}</span></div>${r.w?`<p class="x">${r.w.got==null?'রিটেন খাতা মূল্যায়নের অপেক্ষায় আছে — প্রকাশিত হলে চূড়ান্ত নম্বর ও মেরিট দেখা যাবে।':`রিটেন নম্বর: ${bn(r.w.got)}/${bn(r.w.max)}${r.w.fb?' · মন্তব্য: '+esc(r.w.fb):''}`}</p>`:''}</div>
+${r.qs.map((q,i)=>`<div class="card" style="margin-top:12px"><p class="qn">প্রশ্ন ${bn(i+1)}</p><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${k===q.a?'ok':r.ans[i]===k?'no':''}"><span>${'কখগঘ'[k]||k+1}</span>${esc(o)}${k===q.a?' ✓':r.ans[i]===k?' ✗':''}</div>`).join('')}${r.ans[i]==null?'<p class="x">আপনি উত্তর দেননি।</p>':''}${q.x?`<p class="x">ব্যাখ্যা: ${esc(q.x)}</p>`:''}</div>`).join('')}
+${r.w?`<div class="card" style="margin-top:12px"><h3>আপনার জমা দেওয়া খাতা</h3><div class="wq">${esc(r.w.q)}</div><div class="thumbs">${r.w.imgs.map(d=>`<div class="th"><img alt="" src="${d}"></div>`).join('')}</div></div>`:''}
+<div style="margin-top:14px"><button class="btn blk" onclick="go('results')">সব ফলাফলে ফিরুন</button></div>`}
+/* ---------- student profile ---------- */
+function profile(u){const rs=db.results.filter(r=>r.sid===u.id),ps=db.pays.filter(p=>p.sid===u.id);
+return `<h2>আমার প্রোফাইল</h2><div class="g"><div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="av">${esc(init(u.name))}</div><div><h3 style="margin:0">${esc(u.name)}</h3><span class="mono">${esc(u.id)}</span></div></div>
+<p class="mut">${esc(u.cls)} · ${esc(u.grp)}${u.sch?'<br>🏫 '+esc(u.sch):''}<br>${esc(u.ct)}<br>যোগদান: ${esc(u.joined)}</p>
+<div class="chips"><span>কোর্স ${bn(enr(u).length)}</span><span>পরীক্ষা ${bn(rs.length)}</span><span>সেরা মেরিট ${bestRk(rs)}</span></div></div>
+<div class="card"><h3>প্রোফাইল সম্পাদনা</h3><label class="fl">নাম</label><input id="e_n" value="${esc(u.name)}"><label class="fl">ফোন / ইমেইল</label><input id="e_c" value="${esc(u.ct)}">
+<label class="fl">শ্রেণি</label><select id="e_cls">${CLS.map(c=>`<option ${c===u.cls?'selected':''}>${c}</option>`).join('')}</select>
+<label class="fl">বিভাগ</label><select id="e_g">${GRP.map(c=>`<option ${c===u.grp?'selected':''}>${c}</option>`).join('')}</select>
+<label class="fl">স্কুল / কলেজের নাম (ঐচ্ছিক)</label><input id="e_s" value="${esc(u.sch||'')}"><label class="fl">নতুন পাসওয়ার্ড (ঐচ্ছিক)</label><input id="e_p" type="password"><div style="margin-top:14px"><button class="btn blk" onclick="saveProfile()">পরিবর্তন সংরক্ষণ করুন</button></div></div></div>
+${sec('পেমেন্ট রসিদ (Payment Receipt)',receipts(ps))}`}
+function saveProfile(){const u=db.users.find(x=>x.id===cur().id),n=val('e_n').trim(),c=val('e_c').trim();
+if(!n||!c)return toast('নাম ও যোগাযোগ খালি রাখা যাবে না');if(db.users.some(x=>x.id!==u.id&&x.ct===c))return toast('এই ফোন/ইমেইল অন্য অ্যাকাউন্টে আছে');
+Object.assign(u,{name:n,ct:c,cls:val('e_cls'),grp:val('e_g'),sch:val('e_s').trim()});if(val('e_p'))u.pw=val('e_p');S.cls=u.cls;save();toast('প্রোফাইল হালনাগাদ হয়েছে');render()}
+function lectGo(cid){const c=db.courses.find(x=>x.id===cid);S.cls=c.cls;S.fs=secOf(c.cls);S.fj=c.sub||'';go('lect')}
+function lectLib(){const l=db.lect.filter(x=>gOk(x,cur())&&pass(x.cls,x.sub));if(!l.length)return `<div class="empty">${esc(S.cls)} শ্রেণির জন্য এখনো কোনো লেকচার শিট নেই।</div>`;
+return [...new Set(l.map(x=>x.sub))].map(b=>`<h3 style="margin-top:14px">${esc(b)}</h3><div class="g">${l.filter(x=>x.sub===b).map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p class="mut" style="margin:0 0 10px">${esc(x.cls)} · ${esc(new Date(x.at).toLocaleDateString('bn-BD'))}</p><div class="two">${x.link?`<a class="btn blk al" href="${esc(x.link)}" target="_blank" rel="noopener">লিংক খুলুন</a>`:''}${x.notes?`<button class="btn ghost blk" onclick="S.ln='${x.id}';render()">নোট পড়ুন</button>`:''}${x.file?`<a class="btn org blk al" href="${x.file.data}" download="${esc(x.file.name)}">ডাউনলোড</a>`:''}</div></div>`).join('')}</div>`).join('')}
+function lnView(){const x=db.lect.find(l=>l.id===S.ln);if(!x){S.ln=null;return ''}return `<div class="modal top"><div class="card w"><div class="row"><h3 style="margin:0">${esc(x.title)}</h3><button class="btn ghost sm" onclick="S.ln=null;render()">বন্ধ</button></div><span class="tag">${esc(x.sub)}</span><div class="wq">${esc(x.notes)}</div></div></div>`}
+function studentView(u){const v=S.view;
+if(v==='home')return home(u);
+if(v==='courses')return fbar()+sec('আমার ব্যাচ ও কোর্স',myCourses(u))+sec('নতুন কোর্সে ভর্তি হন',market(u));
+if(v==='exams')return fbar()+sec('লাইভ পরীক্ষা ও কুইজ',liveExams(u));
+if(v==='routine')return sec('ক্লাস ও পরীক্ষার রুটিন',routineView(u));
+if(v==='lect')return fbar()+sec('লেকচার শিট লাইব্রেরি',lectLib());
+if(v==='results')return sec('আমার ফলাফল',results(u,99));
+if(v==='review')return review(u);return profile(u)}
+/* ---------- admin ---------- */
+const SAMPLE={title:'নমুনা মডেল টেস্ট',subject:'সাধারণ জ্ঞান',duration:5,free:true,questions:[{q:'$\\frac{1}{2}+\\frac{1}{3}$ এর মান কত?',options:['$\\frac{2}{5}$','$\\frac{5}{6}$','$\\frac{1}{6}$','$1$'],answer:1,explanation:'$\\frac{3+2}{6}=\\frac{5}{6}$।'},{q:'বাংলাদেশের রাজধানী কোনটি?',options:['ঢাকা','চট্টগ্রাম','খুলনা','রাজশাহী'],answer:0,explanation:'ঢাকা বাংলাদেশের রাজধানী।'},{q:'১ কিলোমিটারে কত মিটার?',options:['১০','১০০','১০০০','১০০০০'],answer:2,explanation:'১ কিমি = ১০০০ মি।'}]};
+const PROMPT='তুমি একজন অভিজ্ঞ শিক্ষক। নিচের বিষয়ের উপর MCQ পরীক্ষা তৈরি করো। শুধু বৈধ JSON দাও, অন্য কিছু নয়। ফরম্যাট: {"title":"","subject":"","duration":10,"free":true,"questions":[{"q":"","options":["","","",""],"answer":0,"explanation":""}]}। এখানে answer হলো সঠিক অপশনের ইনডেক্স (০ থেকে শুরু)। গণিত/বিজ্ঞানের সূত্র LaTeX এ $...$ এর ভেতরে লিখবে এবং JSON এর জন্য প্রতিটি ব্যাকস্ল্যাশ দ্বিগুণ (\\\\) করবে, যেমন $\\\\frac{a}{b}$, $x^2$। বিষয়/অধ্যায়: ______ , প্রশ্ন সংখ্যা: ______';
+function importFile(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>2*1024*1024){inp.value='';return toast('ফাইলটি ২ MB এর বেশি বড়')}
+const r=new FileReader();r.onload=()=>{const ta=$('#a_json');if(ta)ta.value=String(r.result).replace(/^\uFEFF/,'');doImport()};r.onerror=()=>toast('ফাইলটি পড়া যায়নি');r.readAsText(f,'UTF-8');inp.value=''}
+function loadSample(){$('#a_json').value=JSON.stringify(SAMPLE,null,2)}
+function copyPrompt(){const done=()=>toast('প্রম্পট কপি হয়েছে');if(navigator.clipboard)navigator.clipboard.writeText(PROMPT).then(done,fb);else fb();function fb(){$('#a_json').value=PROMPT;toast('কপি করা যায়নি; টেক্সট বক্সে দেওয়া হলো')}}
+const DF={title:'',cls:CLS[1],grp:'All',sub:'',type:'mcq',dur:10,free:'1',cid:'',status:'live',st:'',en:'',wq:'',wm:10,json:''},D=k=>S.dr[k]!==undefined?S.dr[k]:DF[k];
+function grab(){['title','cls','grp','sub','type','dur','free','cid','status','st','en','wq','wm','json'].forEach(k=>{const el=$(k==='json'?'#a_json':'#d_'+k);if(el)S.dr[k]=el.value})}
+const chg=()=>{grab();render()};
+function doImport(){grab();let j;try{j=JSON.parse(D('json'))}catch(e){return toast('JSON বৈধ নয়: '+e.message)}
+if(!j.title||!Array.isArray(j.questions)||!j.questions.length)return toast('title ও questions থাকতে হবে');
+for(const q of j.questions){if(!q.q||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)return toast('প্রশ্নের ফরম্যাটে ভুল আছে: '+String(q.q||'').slice(0,30))}
+S.mq=j.questions.map(q=>({q:String(q.q),o:q.options.map(String),a:q.answer,x:q.explanation?String(q.explanation):'',m:Math.max(1,+q.marks||1)}));
+Object.assign(S.dr,{title:String(j.title),dur:Math.max(1,+j.duration||10),free:j.free===false?'0':'1'});
+if(SEC[secOf(D('cls'))].subs.includes(j.subject))S.dr.sub=j.subject;
+toast('ইমপোর্ট সফল — প্রিভিউ দেখে সংরক্ষণ করুন');render()}
+const mqList=()=>S.mq.length?S.mq.map((q,i)=>`<div class="row"><span>${bn(i+1)}. ${esc(q.q)} <b class="mut">(${'কখগঘ'[q.a]||'?'}, ${bn(q.m||1)} নম্বর)</b></span><button class="btn bad sm" onclick="delMq(${i})" aria-label="মুছুন">✕</button></div>`).join(''):'<div class="empty">এখনো কোনো প্রশ্ন নেই</div>';
+const mqUp=()=>{const l=$('#mq_list');if(l){l.innerHTML=mqList();typeset(l);$('#mqn').textContent=bn(S.mq.length)}};
+function delMq(i){S.mq.splice(i,1);mqUp()}
+function addMq(){const q=val('m_q').trim(),o=[0,1,2,3].map(k=>val('m_o'+k).trim());if(!q||o.some(x=>!x))return toast('প্রশ্ন ও চারটি অপশনই দিন');
+S.mq.push({q,o,a:+val('m_a'),x:val('m_x').trim(),m:Math.max(1,+val('m_m')||1)});['m_q','m_o0','m_o1','m_o2','m_o3','m_x'].forEach(i=>$('#'+i).value='');mpv();mqUp();toast('প্রশ্ন যোগ হয়েছে')}
+function draftExam(){grab();const t=D('type'),subs=SEC[secOf(D('cls'))].subs;
+return{id:'e'+Date.now(),title:D('title').trim(),subject:subs.includes(D('sub'))?D('sub'):subs[0],dur:Math.max(1,+D('dur')||10),free:D('free')!=='0',cid:D('cid'),cls:D('cls'),grp:D('grp'),type:t,qs:t==='written'?[]:S.mq.map(q=>({...q})),wq:t==='mcq'?'':D('wq').trim(),wm:t==='mcq'?0:Math.max(0,+D('wm')||0),status:D('status'),st:D('st')?new Date(D('st')).getTime():0,en:D('en')?new Date(D('en')).getTime():0,boost:0}}
+function previewDraft(){S.pv=draftExam();render()}
+function previewExam(id){S.pv=db.exams.find(e=>e.id===id);render()}
+function saveExam(){const e=draftExam();
+if(!e.title)return toast('পরীক্ষার নাম দিন');
+if(e.type!=='written'&&!e.qs.length)return toast('কমপক্ষে একটি MCQ প্রশ্ন যোগ করুন');
+if(e.type!=='mcq'&&(!e.wq||!e.wm))return toast('রিটেন প্রশ্ন ও নম্বর দিন');
+if(!e.free&&!e.cid)return toast('পেইড পরীক্ষার জন্য একটি কোর্স বাছুন');
+if(e.status==='sched'&&!e.st)return toast('শুরুর সময় দিন');
+if(e.status==='sched'&&e.en&&e.en<=e.st)return toast('শেষের সময় শুরুর পরে হতে হবে');
+db.exams.push(e);save();S.dr={};S.mq=[];S.atab='exams';toast('পরীক্ষা সংরক্ষিত হয়েছে');render()}
+function pvView(){const e=S.pv;return `<div class="modal top"><div class="card w"><div class="row"><h3 style="margin:0">প্রিভিউ: ${esc(e.title||'(নাম নেই)')}</h3><button class="btn ghost sm" onclick="S.pv=null;render()">বন্ধ</button></div>
+<div class="chips"><span>${esc(e.cls)}</span><span>${esc(e.subject)}</span><span>${typeLbl(e.type)}</span><span>নম্বর ${bn(tot(e))}</span><span>সময় ${bn(e.dur)} মি.</span><span>${esc(stLbl(e))}</span></div>
+${e.qs.map((q,i)=>`<div class="card" style="margin-top:10px"><p class="qn">প্রশ্ন ${bn(i+1)} · নম্বর ${bn(q.m||1)}</p><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${k===q.a?'ok':''}"><span>${'কখগঘ'[k]||k+1}</span>${esc(o)}${k===q.a?' ✓':''}</div>`).join('')}${q.x?`<p class="x">ব্যাখ্যা: ${esc(q.x)}</p>`:''}</div>`).join('')}
+${e.type!=='mcq'?`<div class="card" style="margin-top:10px"><h3>রিটেন (নম্বর ${bn(e.wm)})</h3><div class="wq">${esc(e.wq)}</div></div>`:''}</div></div>`}
+const selH=(id,o,v,c)=>`<select id="d_${id}" ${c?'onchange="chg()"':''}>${o.map(x=>`<option value="${esc(x[0])}" ${String(x[0])===String(v)?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`;
+function createTab(){const t=D('type'),stt=D('status'),subs=SEC[secOf(D('cls'))].subs,sub=subs.includes(D('sub'))?D('sub'):subs[0];
+const ai=`<div class="card" style="margin-top:12px"><h3>AI দিয়ে প্রশ্ন তৈরি</h3><p class="mut">AI থেকে পাওয়া JSON ফাইল সরাসরি আপলোড করুন, অথবা নিচের বক্সে পেস্ট করে ইমপোর্ট করুন।</p><label class="fpick">📁 JSON ফাইল নির্বাচন / আপলোড করুন (.json)<input type="file" accept=".json,application/json,text/plain" onchange="importFile(this)"></label><textarea id="a_json" spellcheck="false">${esc(D('json'))}</textarea><div class="g g3" style="margin-top:12px"><button class="btn ghost blk" onclick="copyPrompt()">প্রম্পট কপি করুন</button><button class="btn ghost blk" onclick="loadSample()">নমুনা লোড করুন</button><button class="btn org blk" onclick="doImport()">ইমপোর্ট করুন</button></div></div>`;
+const man=`<div class="card" style="margin-top:12px"><h3>নতুন প্রশ্ন যোগ করুন</h3>${mtool()}<label class="fl">প্রশ্ন</label><textarea id="m_q" class="sm" oninput="mpv()"></textarea><div id="m_pv" class="wq" style="display:none"></div>${[0,1,2,3].map(k=>`<label class="fl">অপশন ${'কখগঘ'[k]}</label><input id="m_o${k}">`).join('')}
+<div class="two"><div><label class="fl">সঠিক উত্তর</label><select id="m_a">${[0,1,2,3].map(k=>`<option value="${k}">${'কখগঘ'[k]}</option>`).join('')}</select></div><div><label class="fl">নম্বর</label><input id="m_m" type="number" min="1" value="1"></div></div>
+<label class="fl">ব্যাখ্যা (ঐচ্ছিক)</label><input id="m_x"><div style="margin-top:12px"><button class="btn blk" onclick="addMq()">প্রশ্ন যোগ করুন</button></div></div>`;
+return `<div class="tabs" style="margin-top:0"><button class="${S.cm==='ai'?'on':''}" onclick="grab();S.cm='ai';render()">AI JSON ইমপোর্ট</button><button class="${S.cm==='man'?'on':''}" onclick="grab();S.cm='man';render()">ম্যানুয়াল প্রশ্ন তৈরি</button></div>
+<div class="card"><h3>পরীক্ষার সেটিংস</h3><label class="fl">পরীক্ষার নাম</label><input id="d_title" value="${esc(D('title'))}">
+<div class="two"><div><label class="fl">শ্রেণি</label>${selH('cls',CLS.map(c=>[c,c]),D('cls'),0).replace('<select id="d_cls"','<select id="d_cls" onchange="grab();S.dr.sub=\'\';S.dr.cid=\'\';render()"')}</div><div><label class="fl">বিষয় (${secOf(D('cls'))})</label>${selH('sub',subs.map(c=>[c,c]),sub)}</div></div>
+<label class="fl">গ্রুপ</label>${selH('grp',[['All','All (সব গ্রুপ)'],...GRP.map(g=>[g,g])],D('grp'))}<label class="fl">পরীক্ষার ধরন</label>${selH('type',[['mcq','MCQ পরীক্ষা'],['written','রিটেন পরীক্ষা (Written — Photo Submission)'],['both','MCQ + রিটেন (Both)']],t,1)}
+<div class="two"><div><label class="fl">সময় (মিনিট)</label><input id="d_dur" type="number" min="1" value="${esc(D('dur'))}"></div><div><label class="fl">ফ্রি / পেইড</label>${selH('free',[['1','Free'],['0','Paid']],D('free'))}</div></div>
+<label class="fl">কোর্স (পেইড পরীক্ষার জন্য আবশ্যক)</label>${selH('cid',[['','— কোনো কোর্স নয় —'],...db.courses.filter(c=>c.cls===D('cls')).map(c=>[c.id,c.t])],D('cid'))}
+<label class="fl">অ্যাক্টিভেশন</label>${selH('status',[['live','এখনই চালু করুন (Go Live Now)'],['sched','নির্দিষ্ট সময় নির্ধারণ করুন (Schedule)'],['draft','বন্ধ রাখুন (Draft / Inactive)']],stt,1)}
+${stt==='sched'?`<div class="two"><div><label class="fl">শুরু</label><input id="d_st" type="datetime-local" value="${esc(D('st'))}"></div><div><label class="fl">শেষ</label><input id="d_en" type="datetime-local" value="${esc(D('en'))}"></div></div>`:''}</div>
+${t!=='written'?(S.cm==='ai'?ai:man):''}
+${t!=='mcq'?`<div class="card" style="margin-top:12px"><h3>রিটেন প্রশ্ন</h3>${mtool()}<label class="fl">প্রশ্ন / নির্দেশনা</label><textarea id="d_wq" class="sm">${esc(D('wq'))}</textarea><label class="fl">রিটেন মোট নম্বর</label><input id="d_wm" type="number" min="1" value="${esc(D('wm'))}"></div>`:''}
+${t!=='written'?`<div class="card" style="margin-top:12px"><h3>MCQ প্রশ্নের তালিকা (<span id="mqn">${bn(S.mq.length)}</span>)</h3><div id="mq_list">${mqList()}</div></div>`:''}
+<div class="two" style="margin-top:12px"><button class="btn ghost blk" onclick="previewDraft()">প্রিভিউ দেখুন (Preview Exam)</button><button class="btn org blk" onclick="saveExam()">পরীক্ষা সংরক্ষণ করুন</button></div>`}
+function delExam(id){db.exams=db.exams.filter(e=>e.id!==id);save();render()}
+function setSt(id,v){db.exams.find(e=>e.id===id).status=v;save();render()}
+function setBoost(id){db.exams.find(e=>e.id===id).boost=Math.max(0,Math.floor(+val('bo_'+id))||0);save();toast('অংশগ্রহণকারী সংখ্যা হালনাগাদ হয়েছে');render()}
+function examsTab(){const l=db.exams.filter(e=>pass(e.cls,e.subject));
+return fbar()+(l.length?`<div class="g" style="margin-top:14px">${l.map(e=>`<div class="card"><div class="row"><span class="tag">${esc(e.subject)}</span><span class="badge ${e.free?'free':'paid'}">${e.free?'Free':'Paid'}</span></div><h3>${esc(e.title)}</h3>
+<div class="chips"><span>${esc(e.cls)} · ${esc(e.grp||'All')}</span><span>${typeLbl(e.type)}</span><span>নম্বর ${bn(tot(e))}</span><span>${esc(stLbl(e))}</span><span>অংশগ্রহণ ${bn(db.results.filter(r=>r.eid===e.id).length)} + ${bn(e.boost||0)}</span></div>
+<label class="fl">ভার্চুয়াল অংশগ্রহণকারী (+) — মেরিট পজিশন মোট সংখ্যা অনুযায়ী স্কেল হবে; ১০০% পেলে সবসময় ১ম</label><div class="two"><input id="bo_${e.id}" type="number" min="0" value="${e.boost||0}"><button class="btn ghost blk" onclick="setBoost('${e.id}')">সংরক্ষণ</button></div>
+<div class="two" style="margin-top:8px"><button class="btn ghost blk" onclick="previewExam('${e.id}')">প্রিভিউ</button><button class="btn ghost blk" onclick="setSt('${e.id}','${e.status==='live'?'draft':'live'}')">${e.status==='live'?'বন্ধ করুন':'চালু করুন'}</button></div>
+<div style="margin-top:8px"><button class="btn bad blk" onclick="delExam('${e.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">কোনো পরীক্ষা নেই।</div>')}
+function pubW(id){const r=db.results.find(x=>x.id===id),v=val('wm_'+id),n=+v;if(v===''||isNaN(n)||n<0||n>r.w.max)return toast('০ থেকে '+bn(r.w.max)+' এর মধ্যে নম্বর দিন');r.w.got=n;r.w.fb=val('wf_'+id).trim();save();toast('স্কোর প্রকাশিত হয়েছে');render()}
+function writtenTab(){const l=db.results.filter(r=>r.w).sort((a,b)=>(a.w.got==null?0:1)-(b.w.got==null?0:1)||b.at-a.at);
+return l.length?`<div class="g">${l.map(r=>{const s=db.users.find(x=>x.id===r.sid)||{};return `<div class="card"><div class="row"><b>${esc(s.name||r.sid)}</b><span class="badge ${r.w.got==null?'':'free'}">${r.w.got==null?'অপেক্ষমাণ':'প্রকাশিত'}</span></div><p class="mut" style="margin:0">${esc(r.sid)} · ${esc(r.title)}</p><div class="wq">${esc(r.w.q)}</div>
+<div class="thumbs big">${r.w.imgs.map(d=>`<div class="th"><img alt="" src="${d}"></div>`).join('')||'<span class="mut">কোনো ছবি নেই</span>'}</div>
+<label class="fl">প্রাপ্ত নম্বর (সর্বোচ্চ ${bn(r.w.max)})</label><input id="wm_${r.id}" type="number" min="0" max="${r.w.max}" value="${r.w.got==null?'':r.w.got}"><label class="fl">মন্তব্য</label><input id="wf_${r.id}" value="${esc(r.w.fb)}"><div style="margin-top:12px"><button class="btn org blk" onclick="pubW('${r.id}')">স্কোর প্রকাশ করুন</button></div></div>`}).join('')}</div>`:'<div class="empty">রিটেন পরীক্ষার কোনো জমা নেই।</div>'}
+function saveLect(){const t=val('l_t').trim(),lk=val('l_l').trim(),nt=val('l_n').trim(),f=($('#l_f').files||[])[0];
+if(!t)return toast('শিরোনাম দিন');if(!lk&&!nt&&!f)return toast('লিংক, নোট বা ফাইল—যেকোনো একটি দিন');
+if(lk&&!/^https?:\/\//i.test(lk))return toast('লিংক http:// বা https:// দিয়ে শুরু হতে হবে');
+if(f&&f.size>2e6)return toast('ফাইল ২ MB এর বেশি হতে পারবে না');
+const done=file=>{db.lect.unshift({id:'L'+Date.now(),sec:S.ls.sec,cls:val('l_c'),grp:val('l_g')||'All',sub:val('l_j'),title:t,link:lk,notes:nt,file,at:Date.now()});save();toast('লেকচার শিট প্রকাশিত হয়েছে');render()};
+if(f){const fr=new FileReader();fr.onload=()=>done({name:f.name,data:fr.result});fr.readAsDataURL(f)}else done(null)}
+function delLect(id){db.lect=db.lect.filter(l=>l.id!==id);save();render()}
+function lectTab(){const L=S.ls;
+return `<div class="card"><h3>লেকচার শিট আপলোড</h3><div class="two"><div><label class="fl">সেক্টর</label><select onchange="S.ls={sec:this.value,cls:SEC[this.value].cls[0]};render()">${Object.keys(SEC).map(k=>`<option ${L.sec===k?'selected':''}>${k}</option>`).join('')}</select></div><div><label class="fl">শ্রেণি</label><select id="l_c" onchange="S.ls.cls=this.value">${SEC[L.sec].cls.map(c=>`<option ${c===L.cls?'selected':''}>${c}</option>`).join('')}</select></div></div>
+<label class="fl">বিষয়</label><select id="l_j">${SEC[L.sec].subs.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+<label class="fl">গ্রুপ</label><select id="l_g"><option value="All">All (সব গ্রুপ)</option>${GRP.map(g=>`<option>${g}</option>`).join('')}</select><label class="fl">লেকচার শিটের শিরোনাম</label><input id="l_t"><label class="fl">PDF / Google Drive লিংক (ঐচ্ছিক)</label><input id="l_l" inputmode="url" placeholder="https://...">
+<label class="fl">স্টাডি নোট (ঐচ্ছিক)</label><textarea id="l_n" class="sm"></textarea><label class="fl">PDF / ছবি ফাইল (ঐচ্ছিক, ২ MB পর্যন্ত)</label><input id="l_f" type="file" accept="application/pdf,image/*"><div style="margin-top:12px"><button class="btn org blk" onclick="saveLect()">প্রকাশ করুন</button></div></div>
+${sec('প্রকাশিত লেকচার শিট',db.lect.length?`<div class="g">${db.lect.map(l=>`<div class="card"><span class="tag">${l.sec} · ${esc(l.cls)} · ${esc(l.grp||'All')} · ${esc(l.sub)}</span><h3 style="margin-top:8px">${esc(l.title)}</h3><button class="btn bad sm" onclick="delLect('${l.id}')">মুছুন</button></div>`).join('')}</div>`:'<div class="empty">এখনো কোনো লেকচার শিট নেই।</div>')}`}
+function upLogo(i){const f=i.files[0];if(!f)return;readImg(f,200,.9,'image/png').then(d=>{if(!d)return toast('ছবি পড়া যায়নি');db.brand.logo=d;save();toast('লোগো হালনাগাদ হয়েছে');render()})}
+function saveBrand(){const n=val('b_n').trim();if(!n)return toast('প্রতিষ্ঠানের নাম দিন');db.brand.name=n;db.brand.sub=val('b_s').trim();db.admin.inst=n+(db.brand.sub?' ('+db.brand.sub+')':'');save();toast('ব্র্যান্ডিং হালনাগাদ হয়েছে');render()}
+function resetLogo(){db.brand.logo='';save();render()}
+function saveAdmin(){Object.assign(db.admin,{name:val('m_n').trim()||db.admin.name,desig:val('m_d'),email:val('m_e')});if(val('m_p'))db.admin.pw=val('m_p');save();toast('প্রোফাইল হালনাগাদ হয়েছে');render()}
+S.kc=CLS[1];S.sq='';
+const ksubs=()=>SEC[secOf(S.kc)].subs.map(x=>`<label style="display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:2px 12px;min-height:40px"><input type="checkbox" class="k_s" value="${esc(x)}" style="width:auto;min-height:0">${esc(x)}</label>`).join('');
+function addCourse(){const t=val('k_t').trim(),subs=[...document.querySelectorAll('.k_s:checked')].map(x=>x.value),cl=val('k_c'),G=[['#2563EB','#0F172A'],['#7C3AED','#1E1B4B'],['#0891B2','#0F172A'],['#EA580C','#7C2D12']];
+if(!t)return toast('কোর্সের নাম দিন');if(!subs.length)return toast('কমপক্ষে একটি বিষয় বাছুন');
+db.courses.push({id:'c'+Date.now(),t,cls:cl,grp:val('k_g')||'All',batch:val('k_b').trim()||cl,price:Math.max(0,+val('k_p')||0),g:G[db.courses.length%4],f:['বিষয়: '+subs.join(', ')],subs,sub:subs[0]});save();toast('কোর্স তৈরি হয়েছে');render()}
+function setPrice(id){db.courses.find(c=>c.id===id).price=Math.max(0,+val('kp_'+id)||0);save();toast('মূল্য হালনাগাদ হয়েছে');render()}
+function delCourse(id){db.courses=db.courses.filter(c=>c.id!==id);save();render()}
+function addPromo(){const c=val('k_pc').trim().toUpperCase().replace(/\s+/g,''),t=val('k_pt'),v=+val('k_pv');
+if(!c||!(v>0))return toast('কোড ও ছাড়ের পরিমাণ দিন');if(t==='pct'&&v>100)return toast('শতকরা ছাড় ১০০ এর বেশি হতে পারে না');if(db.promos.some(x=>x.code===c))return toast('এই কোড আগে থেকেই আছে');
+db.promos.push({code:c,type:t,v,tag:val('k_ptag').trim()});save();toast('প্রোমো কোড যোগ হয়েছে');render()}
+function delPromo(c){db.promos=db.promos.filter(x=>x.code!==c);save();render()}
+function saveCfg(){db.cfg={bkash:val('g_b').trim(),nagad:val('g_n').trim(),auto:val('g_a')};save();toast('পেমেন্ট সেটিংস সংরক্ষিত হয়েছে');render()}
+function decidePay(id,ok){const p=db.pays.find(x=>x.id===id);p.status=ok?'approved':'rejected';if(ok&&!(db.enrol[p.sid]||[]).some(x=>x.cid===p.cid))(db.enrol[p.sid]=db.enrol[p.sid]||[]).push({cid:p.cid,p:0});save();render()}
+function coursesTab(){const ps=db.pays.slice().sort((a,b)=>b.at-a.at);
+return `<div class="card"><h3>নতুন কোর্স তৈরি</h3><label class="fl">কোর্সের নাম</label><input id="k_t">
+<div class="two"><div><label class="fl">টার্গেট শ্রেণি</label><select id="k_c" onchange="S.kc=this.value;$('#k_subs').innerHTML=ksubs()">${CLS.map(c=>`<option ${c===S.kc?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="fl">টার্গেট গ্রুপ</label><select id="k_g"><option value="All">All (সব)</option>${GRP.map(g=>`<option>${g}</option>`).join('')}</select></div></div>
+<label class="fl">ব্যাচ (ঐচ্ছিক)</label><input id="k_b" placeholder="যেমন SSC 2027"><label class="fl">অন্তর্ভুক্ত বিষয়</label><div id="k_subs" class="chips">${ksubs()}</div>
+<label class="fl">কোর্সের মূল্য (৳ BDT)</label><input id="k_p" type="number" min="0" value="1000"><div style="margin-top:12px"><button class="btn org blk" onclick="addCourse()">কোর্স তৈরি করুন</button></div></div>
+${sec('কোর্স তালিকা',db.courses.length?`<div class="g">${db.courses.map(c=>`<div class="card"><div class="row"><span class="tag">${esc(c.cls)} · ${esc(c.grp||'All')}</span><b class="mono">${tk(c.price)}</b></div><h3>${esc(c.t)}</h3><p class="mut" style="margin:0 0 8px">${esc((c.subs||[c.sub]).filter(Boolean).join(', '))}</p><div class="two"><input id="kp_${c.id}" type="number" min="0" value="${c.price}"><button class="btn ghost blk" onclick="setPrice('${c.id}')">মূল্য সংরক্ষণ</button></div><div style="margin-top:8px"><button class="btn bad blk" onclick="delCourse('${c.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty">কোনো কোর্স নেই।</div>')}
+${sec('প্রোমো / ডিসকাউন্ট কোড',`<div class="card"><label class="fl">কোড (যেমন EID20)</label><input id="k_pc"><div class="two"><div><label class="fl">ধরন</label><select id="k_pt"><option value="pct">শতকরা (%)</option><option value="fix">নির্দিষ্ট (৳)</option></select></div><div><label class="fl">ছাড়ের পরিমাণ</label><input id="k_pv" type="number" min="1"></div></div><label class="fl">অফার ট্যাগ (যেমন ঈদ অফার)</label><input id="k_ptag"><div style="margin-top:12px"><button class="btn org blk" onclick="addPromo()">কোড যোগ করুন</button></div></div>
+<div class="g" style="margin-top:12px">${db.promos.map(x=>`<div class="card"><div class="row"><b class="mono">${esc(x.code)}</b><span class="badge">${x.type==='pct'?bn(x.v)+'%':tk(x.v)}</span></div><p class="mut" style="margin:0 0 8px">${esc(x.tag||'—')}</p><button class="btn bad sm" onclick="delPromo('${esc(x.code)}')">মুছুন</button></div>`).join('')}</div>`)}
+${sec('পেমেন্ট সেটিংস',`<div class="card"><label class="fl">bKash নম্বর</label><input id="g_b" value="${esc(db.cfg.bkash)}"><label class="fl">Nagad নম্বর</label><input id="g_n" value="${esc(db.cfg.nagad)}"><label class="fl">পেমেন্টের পর কোর্স</label><select id="g_a"><option value="approved" ${db.cfg.auto==='approved'?'selected':''}>সঙ্গে সঙ্গে আনলক (Approved)</option><option value="pending" ${db.cfg.auto==='pending'?'selected':''}>অ্যাডমিন অনুমোদনের পর (Pending)</option></select><div style="margin-top:12px"><button class="btn blk" onclick="saveCfg()">সংরক্ষণ</button></div></div>`)}
+${sec('পেমেন্ট অনুরোধ',ps.length?`<div class="g">${ps.map(p=>{const s=db.users.find(x=>x.id===p.sid)||{},st=PST[p.status]||PST.approved;return `<div class="card"><div class="row"><b>${esc(s.name||p.sid)}</b><span class="badge ${st[1]}">${st[0]}</span></div><p class="mut" style="margin:0">${esc(p.t)}</p><div class="res"><span class="score">${tk(p.amt)}</span><span>${esc(p.m)}</span></div><p class="mut mono" style="margin:6px 0">প্রেরক: ${esc(p.from||'—')} · TrxID: ${esc(p.trx||'—')}${p.promo?' · কোড: '+esc(p.promo):''}</p>${p.status==='pending'?`<div class="two"><button class="btn org blk" onclick="decidePay('${p.id}',1)">অনুমোদন</button><button class="btn bad blk" onclick="decidePay('${p.id}',0)">বাতিল</button></div>`:''}</div>`}).join('')}</div>`:'<div class="empty">কোনো পেমেন্ট অনুরোধ নেই।</div>')}`}
+function addRoutine(){const t=val('r_t').trim(),d=val('r_d');if(!t||!d)return toast('শিরোনাম ও তারিখ দিন');
+db.routine.push({id:'r'+Date.now(),cls:val('r_c'),grp:val('r_g')||'All',type:val('r_y'),title:t,d,t:val('r_tm'),note:val('r_n').trim()});save();toast('রুটিন যোগ হয়েছে');render()}
+function delRoutine(id){db.routine=db.routine.filter(r=>r.id!==id);save();render()}
+function routineTab(){const l=db.routine.slice().sort((a,b)=>((a.d||'')+(a.t||'')).localeCompare((b.d||'')+(b.t||'')));
+return `<div class="card"><h3>ক্লাস / পরীক্ষার রুটিন যোগ করুন</h3><div class="two"><div><label class="fl">শ্রেণি</label><select id="r_c">${CLS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label class="fl">গ্রুপ</label><select id="r_g"><option value="All">All (সব)</option>${GRP.map(g=>`<option>${g}</option>`).join('')}</select></div></div>
+<label class="fl">ধরন</label><select id="r_y"><option>ক্লাস</option><option>পরীক্ষা</option></select><label class="fl">শিরোনাম</label><input id="r_t"><div class="two"><div><label class="fl">তারিখ</label><input id="r_d" type="date"></div><div><label class="fl">সময়</label><input id="r_tm" type="time"></div></div><label class="fl">নোট (ঐচ্ছিক)</label><input id="r_n"><div style="margin-top:12px"><button class="btn org blk" onclick="addRoutine()">রুটিন প্রকাশ করুন</button></div></div>
+${sec('প্রকাশিত রুটিন',l.length?`<div class="g">${l.map(r=>`<div class="card"><span class="tag">${esc(r.type)} · ${esc(r.cls)} · ${esc(r.grp||'All')}</span><h3 style="margin-top:8px">${esc(r.title)}</h3><p class="mut" style="margin:0 0 8px">${esc(r.d||'')} ${esc(r.t||'')}</p><button class="btn bad sm" onclick="delRoutine('${r.id}')">মুছুন</button></div>`).join('')}</div>`:'<div class="empty">কোনো রুটিন নেই।</div>')}`}
+const payStat=x=>{const l=db.pays.filter(p=>p.sid===x.id);return l.some(p=>p.status==='pending')?'পেন্ডিং':l.some(p=>p.status==='approved')?'পরিশোধিত':'—'};
+function stuRows(){const q=(S.sq||'').trim().toLowerCase(),l=db.users.filter(x=>!q||[x.name,x.id,x.ct,x.cls,x.grp,x.cls+' '+x.grp].join(' ').toLowerCase().includes(q));
+return l.length?l.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.ct)}</td><td>${esc(x.cls)}<br><span class="mut">${esc(x.grp)}</span></td><td>${esc(x.sch||'—')}</td><td>${esc(enr(x).map(o=>(db.courses.find(c=>c.id===o.cid)||{}).t).filter(Boolean).join(', ')||'—')}</td><td class="mono">${bn(db.results.filter(r=>r.sid===x.id).length)}</td><td>${payStat(x)}</td></tr>`).join(''):'<tr><td colspan="8" class="mut">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>'}
+function adminView(u){const at=S.atab==='import'?'create':S.atab,pw=db.results.filter(r=>r.w&&r.w.got==null).length;
+const t=[['create','পরীক্ষা তৈরি'],['exams','পরীক্ষা তালিকা'],['written','রিটেন খাতা মূল্যায়ন'+(pw?' ('+bn(pw)+')':'')],['lect','লেকচার শিট আপলোড'],['courses','কোর্স ও প্রাইসিং'],['routine','রুটিন (Class Routine)'],['students','শিক্ষার্থী তালিকা'],['profile','প্রোফাইল ও ব্র্যান্ডিং']];
+const tabs=`<div class="tabs" style="grid-template-columns:repeat(2,1fr);margin-top:16px">${t.map(x=>`<button class="${at===x[0]?'on':''}" onclick="${at==='create'?'grab();':''}S.atab='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`;let b='';
+if(at==='create')b=createTab();
+if(at==='exams')b=examsTab();
+if(at==='written')b=writtenTab();
+if(at==='lect')b=lectTab();
+if(at==='courses')b=coursesTab();
+if(at==='routine')b=routineTab();
+if(at==='students')b=`<input id="s_q" placeholder="নাম, আইডি, ফোন বা শ্রেণি দিয়ে খুঁজুন" value="${esc(S.sq||'')}" oninput="S.sq=this.value;$('#stu_b').innerHTML=stuRows()" style="margin-bottom:12px"><div class="card scroll"><table style="min-width:980px"><tr><th>আইডি</th><th>নাম</th><th>ফোন / ইমেইল</th><th>শ্রেণি ও গ্রুপ</th><th>স্কুল / কলেজ</th><th>এনরোলড কোর্স</th><th>সম্পন্ন পরীক্ষা</th><th>পেমেন্ট</th></tr><tbody id="stu_b">${stuRows()}</tbody></table></div>`;
+if(at==='profile')b=`<div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="av">${esc(init(u.name))}</div><div><h3 style="margin:0">${esc(u.name)}</h3><span class="mut">${esc(u.desig)}<br>${esc(u.inst)}</span></div></div>
+<label class="fl">নাম</label><input id="m_n" value="${esc(u.name)}"><label class="fl">পদবি</label><input id="m_d" value="${esc(u.desig)}"><label class="fl">ইমেইল / ফোন</label><input id="m_e" value="${esc(u.email)}"><label class="fl">নতুন পাসওয়ার্ড (ঐচ্ছিক)</label><input id="m_p" type="password"><div style="margin-top:14px"><button class="btn blk" onclick="saveAdmin()">সংরক্ষণ করুন</button></div></div>
+<div class="card" style="margin-top:14px"><h3>প্রতিষ্ঠানের ব্র্যান্ডিং</h3><div class="row" style="justify-content:flex-start;gap:12px">${logoEl()}<span class="mut">বর্তমান লোগো</span></div><label class="fl">প্রতিষ্ঠানের নাম</label><input id="b_n" value="${esc(db.brand.name)}"><label class="fl">সাবটাইটেল / ইংরেজি নাম</label><input id="b_s" value="${esc(db.brand.sub)}"><label class="fl">লোগো আপলোড</label><input type="file" accept="image/*" onchange="upLogo(this)"><div class="two" style="margin-top:14px"><button class="btn blk" onclick="saveBrand()">নাম সংরক্ষণ</button><button class="btn ghost blk" onclick="resetLogo()">লোগো রিসেট</button></div></div>`;
+return `<h2 style="margin-bottom:0">অ্যাডমিন প্যানেল</h2>${tabs}<div style="margin-top:14px">${b}</div>`}
+/* ---------- render ---------- */
+function render(){const u=cur(),app=$('#app');document.title=db.brand.name+' | '+db.brand.sub;
+if(!u){app.innerHTML=authView();return}
+if(u.role==='student'){S.cls=u.cls;S.fs=secOf(u.cls)}
+if(S.run){app.innerHTML=runView();tick();typeset();return}
+app.innerHTML=chrome(u,u.role==='admin'?adminView(u):studentView(u));tick();typeset()}
+function tick(){document.querySelectorAll('.cd').forEach(e=>e.textContent=fmt(+e.dataset.end-Date.now()));if(S.run){const ms=S.run.end-Date.now();document.querySelectorAll('.tmr').forEach(t=>t.textContent=fmt(ms));if(ms<=0)submitExam(true)}}
+setInterval(tick,1000);render();
+</script>
+</body>
+</html>
