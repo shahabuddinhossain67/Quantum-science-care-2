@@ -532,12 +532,15 @@ exams:[
 {q:'১ বাইট = কত বিট?',o:['৪','৮','১৬','৩২'],a:1,x:'১ বাইট = ৮ বিট।'}]}],
 results:[],pays:[]}}
 let db=store.get('ma_db')||seed();const save=()=>store.set('ma_db',db);
+/* সর্বশেষ ডেটা স্টোরেজ থেকে আনে — যাতে পুরনো (stale) db দিয়ে নতুন ডেটা মুছে না যায় */
+const reload=()=>{const f=store.get('ma_db');if(f&&f!==db&&Array.isArray(f.users))db=f};
+window.addEventListener('storage',e=>{if(e.key!=='ma_db')return;reload();const a=document.activeElement;if(typeof S!=='undefined'&&!S.run&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()});
 (function(){const DEMO=['01711000001','01711000002'],dids=db.users.filter(u=>DEMO.includes(u.ct)).map(u=>u.id);db.users=db.users.filter(u=>!DEMO.includes(u.ct));dids.forEach(i=>{if(db.enrol)delete db.enrol[i]});
 if(!db.admin||!db.admin.setup)db.admin={setup:false,name:'',user:'',pw:'',desig:'অ্যাডমিন / ইন্সট্রাক্টর',inst:'কোয়ান্টাম সায়েন্স কেয়ার (Quantum Science Care)',email:''};
 db.brand=db.brand||{name:'কোয়ান্টাম সায়েন্স কেয়ার',sub:'Quantum Science Care',logo:''};if(db.brand.sub==='Medha Academy'&&!db.brand.logo){db.brand.name='কোয়ান্টাম সায়েন্স কেয়ার';db.brand.sub='Quantum Science Care'}const tmr=new Date(Date.now()+864e5).toISOString().slice(0,10);
 db.lect=db.lect||[];db.routine=db.routine||[{id:'r1',cls:CLS[1],grp:'Science',type:'ক্লাস',title:'গণিত লাইভ ক্লাস',d:tmr,t:'19:00',note:'অধ্যায় ৩: বীজগণিত'},{id:'r2',cls:CLS[2],grp:'Science',type:'পরীক্ষা',title:'ICT অধ্যায় ১ কুইজ',d:tmr,t:'20:00',note:''}];
 db.promos=db.promos||[{code:'MEDHA100',type:'fix',v:100,tag:'স্পেশাল ছাড়'},{code:'EID20',type:'pct',v:20,tag:'ঈদ অফার'}];
-db.cfg=db.cfg||{bkash:'01700000000',nagad:'01800000000',auto:'approved'};
+db.cfg=db.cfg||{bkash:'01700000000',nagad:'01800000000'};db.cfg.auto='pending';
 db.courses.forEach(c=>{c.grp=c.grp||'All'});db.exams.forEach(e=>{e.grp=e.grp||'All'});db.lect.forEach(l=>{l.grp=l.grp||'All'});db.pays.forEach(x=>{x.status=x.status||'approved'});
 db.courses.forEach(c=>{if(c.sub===undefined)c.sub=ALLSUBS.find(x=>c.t.includes(x))||''});
 db.exams.forEach(e=>{e.type=e.type||'mcq';e.status=e.status||'live';e.boost=e.boost||0;e.wm=e.wm||0})})();save();
@@ -577,7 +580,7 @@ function readImg(f,mx=1000,q=.6,mt='image/jpeg'){return new Promise(res=>{const 
 function login(s){store.set('ma_sess',s);S.view='home';S.cls=null;S.fs='';S.fj='';render()}
 function logout(){store.set('ma_sess',null);S.run=null;render()}
 function doLogin(){const c=val('f_ct').trim(),pw=val('f_pw'),u=db.users.find(x=>x.ct===c&&x.pw===pw);u?login({role:'student',id:u.id}):toast('ফোন/ইমেইল বা পাসওয়ার্ড ভুল হয়েছে')}
-function doSignup(){const n=val('f_name').trim(),c=val('f_ct').trim(),pw=val('f_pw');
+function doSignup(){reload();const n=val('f_name').trim(),c=val('f_ct').trim(),pw=val('f_pw');
 if(!n||!c||pw.length<4)return toast('নাম, ফোন/ইমেইল ও কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন');if(!val('f_sa').trim())return toast('রিকভারি প্রশ্নের উত্তর দিন (পাসওয়ার্ড ভুলে গেলে লাগবে)');
 if(db.users.some(x=>x.ct===c))return toast('এই ফোন/ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে');
 let k=1001;while(db.users.some(x=>x.id==='STD-2026-'+k))k++;
@@ -668,9 +671,10 @@ ${amt>0?`<div class="wq">${esc(m)} (Send Money) নম্বর <b class="mono">
 <label class="fl">প্রেরকের মোবাইল নম্বর (Sender Number)</label><input id="p_n" inputmode="numeric" placeholder="01XXXXXXXXX" value="${esc(S.pay.p_n||'')}">
 <label class="fl">Transaction ID (TrxID)</label><input id="p_t" placeholder="যেমন 8N7A6D5X" value="${esc(S.pay.p_t||'')}">`:'<div class="wq">১০০% ছাড় — কোনো পেমেন্ট লাগবে না।</div>'}
 <div class="two" style="margin-top:14px"><button class="btn ghost blk" onclick="S.pay=null;render()">বাতিল</button><button class="btn org blk" onclick="confirmPay()">পেমেন্ট নিশ্চিত করুন</button></div></div></div>`}
-function confirmPay(){payGrab();const u=cur(),c=db.courses.find(x=>x.id===S.pay.cid),pr=findPromo(S.pay.promo),amt=payAmt(c,pr);
+function confirmPay(){payGrab();reload();const u=cur(),c=db.courses.find(x=>x.id===S.pay.cid),pr=findPromo(S.pay.promo),amt=payAmt(c,pr);
 if(amt>0){if(!/^01\d{9}$/.test((S.pay.p_n||'').trim()))return toast('সঠিক ১১ ডিজিটের নম্বর দিন');if((S.pay.p_t||'').trim().length<6)return toast('Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে')}
-const ok=amt===0||db.cfg.auto==='approved';
+if(db.pays.some(x=>x.sid===u.id&&x.cid===c.id&&x.status==='pending'))return toast('এই কোর্সের পেমেন্ট আগেই জমা হয়েছে, যাচাই চলছে');
+const ok=amt===0; /* বিনামূল্যের (৳০) কোর্স ছাড়া সব পেমেন্ট pending থাকবে */
 db.pays.push({id:'PAY'+Date.now(),sid:u.id,cid:c.id,t:c.t,amt,orig:c.price,promo:pr?pr.code:'',m:S.pay.p_m||'bKash',from:(S.pay.p_n||'').trim(),trx:(S.pay.p_t||'').trim(),at:Date.now(),status:ok?'approved':'pending'});
 if(ok&&!isEnr(u,c.id))(db.enrol[u.id]=db.enrol[u.id]||[]).push({cid:c.id,p:0});
 save();S.pay=null;toast(ok?'এনরোলমেন্ট সফল হয়েছে':'পেমেন্ট জমা হয়েছে — অ্যাডমিন যাচাইয়ের পর কোর্স চালু হবে');render()}
@@ -835,8 +839,8 @@ function addPromo(){const c=val('k_pc').trim().toUpperCase().replace(/\s+/g,''),
 if(!c||!(v>0))return toast('কোড ও ছাড়ের পরিমাণ দিন');if(t==='pct'&&v>100)return toast('শতকরা ছাড় ১০০ এর বেশি হতে পারে না');if(db.promos.some(x=>x.code===c))return toast('এই কোড আগে থেকেই আছে');
 db.promos.push({code:c,type:t,v,tag:val('k_ptag').trim()});save();toast('প্রোমো কোড যোগ হয়েছে');render()}
 function delPromo(c){db.promos=db.promos.filter(x=>x.code!==c);save();render()}
-function saveCfg(){db.cfg={bkash:val('g_b').trim(),nagad:val('g_n').trim(),auto:val('g_a')};save();toast('পেমেন্ট সেটিংস সংরক্ষিত হয়েছে');render()}
-function decidePay(id,ok){const p=db.pays.find(x=>x.id===id);p.status=ok?'approved':'rejected';if(ok&&!(db.enrol[p.sid]||[]).some(x=>x.cid===p.cid))(db.enrol[p.sid]=db.enrol[p.sid]||[]).push({cid:p.cid,p:0});save();render()}
+function saveCfg(){db.cfg={bkash:val('g_b').trim(),nagad:val('g_n').trim(),auto:'pending'};save();toast('পেমেন্ট সেটিংস সংরক্ষিত হয়েছে');render()}
+function decidePay(id,ok){reload();const p=db.pays.find(x=>x.id===id);if(!p||p.status!=='pending'){toast('এই পেমেন্ট আগেই নিষ্পত্তি হয়েছে');return render()}p.status=ok?'approved':'rejected';if(ok&&!(db.enrol[p.sid]||[]).some(x=>x.cid===p.cid))(db.enrol[p.sid]=db.enrol[p.sid]||[]).push({cid:p.cid,p:0});save();render()}
 function coursesTab(){const ps=db.pays.slice().sort((a,b)=>b.at-a.at);
 return `<div class="card"><h3>নতুন কোর্স তৈরি</h3><label class="fl">কোর্সের নাম</label><input id="k_t">
 <div class="two"><div><label class="fl">টার্গেট শ্রেণি</label><select id="k_c" onchange="S.kc=this.value;$('#k_subs').innerHTML=ksubs()">${CLS.map(c=>`<option ${c===S.kc?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="fl">টার্গেট গ্রুপ</label><select id="k_g"><option value="All">All (সব)</option>${GRP.map(g=>`<option>${g}</option>`).join('')}</select></div></div>
@@ -845,7 +849,7 @@ return `<div class="card"><h3>নতুন কোর্স তৈরি</h3><lab
 ${sec('কোর্স তালিকা',db.courses.length?`<div class="g">${db.courses.map(c=>`<div class="card"><div class="row"><span class="tag">${esc(c.cls)} · ${esc(c.grp||'All')}</span><b class="mono">${tk(c.price)}</b></div><h3>${esc(c.t)}</h3><p class="mut" style="margin:0 0 8px">${esc((c.subs||[c.sub]).filter(Boolean).join(', '))}</p><div class="two"><input id="kp_${c.id}" type="number" min="0" value="${c.price}"><button class="btn ghost blk" onclick="setPrice('${c.id}')">মূল্য সংরক্ষণ</button></div><div style="margin-top:8px"><button class="btn bad blk" onclick="delCourse('${c.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty">কোনো কোর্স নেই।</div>')}
 ${sec('প্রোমো / ডিসকাউন্ট কোড',`<div class="card"><label class="fl">কোড (যেমন EID20)</label><input id="k_pc"><div class="two"><div><label class="fl">ধরন</label><select id="k_pt"><option value="pct">শতকরা (%)</option><option value="fix">নির্দিষ্ট (৳)</option></select></div><div><label class="fl">ছাড়ের পরিমাণ</label><input id="k_pv" type="number" min="1"></div></div><label class="fl">অফার ট্যাগ (যেমন ঈদ অফার)</label><input id="k_ptag"><div style="margin-top:12px"><button class="btn org blk" onclick="addPromo()">কোড যোগ করুন</button></div></div>
 <div class="g" style="margin-top:12px">${db.promos.map(x=>`<div class="card"><div class="row"><b class="mono">${esc(x.code)}</b><span class="badge">${x.type==='pct'?bn(x.v)+'%':tk(x.v)}</span></div><p class="mut" style="margin:0 0 8px">${esc(x.tag||'—')}</p><button class="btn bad sm" onclick="delPromo('${esc(x.code)}')">মুছুন</button></div>`).join('')}</div>`)}
-${sec('পেমেন্ট সেটিংস',`<div class="card"><label class="fl">bKash নম্বর</label><input id="g_b" value="${esc(db.cfg.bkash)}"><label class="fl">Nagad নম্বর</label><input id="g_n" value="${esc(db.cfg.nagad)}"><label class="fl">পেমেন্টের পর কোর্স</label><select id="g_a"><option value="approved" ${db.cfg.auto==='approved'?'selected':''}>সঙ্গে সঙ্গে আনলক (Approved)</option><option value="pending" ${db.cfg.auto==='pending'?'selected':''}>অ্যাডমিন অনুমোদনের পর (Pending)</option></select><div style="margin-top:12px"><button class="btn blk" onclick="saveCfg()">সংরক্ষণ</button></div></div>`)}
+${sec('পেমেন্ট সেটিংস',`<div class="card"><label class="fl">bKash নম্বর</label><input id="g_b" value="${esc(db.cfg.bkash)}"><label class="fl">Nagad নম্বর</label><input id="g_n" value="${esc(db.cfg.nagad)}"><p class="mut" style="margin:12px 0 0">ℹ️ পেমেন্টের পর কোর্স অ্যাডমিন অনুমোদনের পরেই চালু হবে।</p><div style="margin-top:12px"><button class="btn blk" onclick="saveCfg()">সংরক্ষণ</button></div></div>`)}
 ${sec('পেমেন্ট অনুরোধ',ps.length?`<div class="g">${ps.map(p=>{const s=db.users.find(x=>x.id===p.sid)||{},st=PST[p.status]||PST.approved;return `<div class="card"><div class="row"><b>${esc(s.name||p.sid)}</b><span class="badge ${st[1]}">${st[0]}</span></div><p class="mut" style="margin:0">${esc(p.t)}</p><div class="res"><span class="score">${tk(p.amt)}</span><span>${esc(p.m)}</span></div><p class="mut mono" style="margin:6px 0">প্রেরক: ${esc(p.from||'—')} · TrxID: ${esc(p.trx||'—')}${p.promo?' · কোড: '+esc(p.promo):''}</p>${p.status==='pending'?`<div class="two"><button class="btn org blk" onclick="decidePay('${p.id}',1)">অনুমোদন</button><button class="btn bad blk" onclick="decidePay('${p.id}',0)">বাতিল</button></div>`:''}</div>`}).join('')}</div>`:'<div class="empty">কোনো পেমেন্ট অনুরোধ নেই।</div>')}`}
 function addRoutine(){const t=val('r_t').trim(),d=val('r_d');if(!t||!d)return toast('শিরোনাম ও তারিখ দিন');
 db.routine.push({id:'r'+Date.now(),cls:val('r_c'),grp:val('r_g')||'All',type:val('r_y'),title:t,d,t:val('r_tm'),note:val('r_n').trim()});save();toast('রুটিন যোগ হয়েছে');render()}
