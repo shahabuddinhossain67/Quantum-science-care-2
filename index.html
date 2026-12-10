@@ -531,9 +531,13 @@ exams:[
 {q:'বাইনারি সংখ্যা পদ্ধতির ভিত্তি কত?',o:['২','৮','১০','১৬'],a:0,x:'বাইনারিতে শুধু ০ ও ১ থাকে, ভিত্তি ২।'},
 {q:'১ বাইট = কত বিট?',o:['৪','৮','১৬','৩২'],a:1,x:'১ বাইট = ৮ বিট।'}]}],
 results:[],pays:[]}}
-let db=store.get('ma_db')||seed();const save=()=>store.set('ma_db',db);
+let db=store.get('ma_db')||seed();const save=()=>{store.set('ma_db',db);if(window.cloudPush)window.cloudPush(db)};
 /* সর্বশেষ ডেটা স্টোরেজ থেকে আনে — যাতে পুরনো (stale) db দিয়ে নতুন ডেটা মুছে না যায় */
 const reload=()=>{const f=store.get('ma_db');if(f&&f!==db&&Array.isArray(f.users))db=f};
+/* ---------- Firestore সিঙ্ক হুক (মডিউল স্ক্রিপ্ট থেকে কল হয়) ---------- */
+window.cloudDb=()=>db;
+window.cloudApply=function(patch){reload();let ch=false;for(const k in patch){if(JSON.stringify(db[k])!==JSON.stringify(patch[k])){db[k]=patch[k];ch=true}}
+if(!ch)return;store.set('ma_db',db);const a=document.activeElement;if(typeof S!=='undefined'&&!S.run&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()};
 window.addEventListener('storage',e=>{if(e.key!=='ma_db')return;reload();const a=document.activeElement;if(typeof S!=='undefined'&&!S.run&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render()});
 (function(){const DEMO=['01711000001','01711000002'],dids=db.users.filter(u=>DEMO.includes(u.ct)).map(u=>u.id);db.users=db.users.filter(u=>!DEMO.includes(u.ct));dids.forEach(i=>{if(db.enrol)delete db.enrol[i]});
 if(!db.admin||!db.admin.setup)db.admin={setup:false,name:'',user:'',pw:'',desig:'অ্যাডমিন / ইন্সট্রাক্টর',inst:'কোয়ান্টাম সায়েন্স কেয়ার (Quantum Science Care)',email:''};
@@ -908,6 +912,60 @@ for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const dx=P[i].x-P[j].x
 size();addEventListener('resize',size);dq.addEventListener&&dq.addEventListener('change',th);
 if(!rm.matches)(function loop(){if(!document.hidden)frame();requestAnimationFrame(loop)})();})();
 setInterval(tick,1000);render();
+</script>
+<script type="module">
+/* Firebase (CDN) — ডেটা Firestore-এর qsc কালেকশনে রাখা হয়, প্রতিটি ডকুমেন্ট = db-এর একটি অংশ (users, pays, enrol ...) */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8XWP1URM1r8WX9dTC5bPVTUjPuAQTlhA",
+  authDomain: "quantum-science-care-2.firebaseapp.com",
+  projectId: "quantum-science-care-2",
+  storageBucket: "quantum-science-care-2.firebasestorage.app",
+  messagingSenderId: "148694808917",
+  appId: "1:148694808917:web:8b6e87cffe6938d9eb57dc"
+};
+
+const app = initializeApp(firebaseConfig);
+const fs = getFirestore(app), col = collection(fs, "qsc");
+const base = {};            // প্রতিটি অংশের সর্বশেষ সিঙ্ক হওয়া JSON
+let ready = false, remoteEmpty = false;
+
+window.cloudPush = function (d) {
+  if (!ready) {
+    /* ক্লাউড খালি থাকলে শুধু সেটআপ-করা অ্যাডমিনের ডিভাইস থেকেই প্রথম ডেটা যাবে (নতুন ডিভাইসের সিড ডেটা যেন আসল ডেটা মুছে না দেয়) */
+    if (remoteEmpty && d.admin && d.admin.setup) ready = true; else return;
+  }
+  for (const k of Object.keys(d)) {
+    const s = JSON.stringify(d[k]);
+    if (base[k] === s) continue;
+    base[k] = s;
+    setDoc(doc(col, k), { d: s }).catch(e => {
+      delete base[k];
+      console.error("Firestore write failed:", k, e);
+      if (window.toast) window.toast("সার্ভারে সেভ করা যায়নি — ইন্টারনেট/Firestore Rules দেখুন");
+    });
+  }
+};
+
+onSnapshot(col, snap => {
+  const patch = {};
+  snap.docs.forEach(x => {
+    if (x.metadata.hasPendingWrites) return;
+    try { const s = x.data().d; base[x.id] = s; patch[x.id] = JSON.parse(s); } catch (e) {}
+  });
+  if (!ready) {
+    if (snap.empty) {
+      remoteEmpty = true;
+      const d = window.cloudDb && window.cloudDb();
+      if (d && d.admin && d.admin.setup) { ready = true; window.cloudPush(d); }
+      return;
+    }
+    ready = true; remoteEmpty = false;
+  }
+  if (window.cloudApply) window.cloudApply(patch);
+}, err => console.error("Firestore listen failed:", err));
 </script>
 </body>
 </html>
