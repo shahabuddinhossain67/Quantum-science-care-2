@@ -588,7 +588,7 @@ function doSignup(){reload();const n=val('f_name').trim(),c=val('f_ct').trim(),p
 if(!n||!c||pw.length<4)return toast('নাম, ফোন/ইমেইল ও কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন');if(!val('f_sa').trim())return toast('রিকভারি প্রশ্নের উত্তর দিন (পাসওয়ার্ড ভুলে গেলে লাগবে)');
 if(db.users.some(x=>x.ct===c))return toast('এই ফোন/ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে');
 let k=1001;while(db.users.some(x=>x.id==='STD-2026-'+k))k++;
-const u={id:'STD-2026-'+k,name:n,ct:c,pw,cls:val('f_cls'),grp:val('f_grp'),sch:val('f_sch').trim(),sq:+val('f_sq'),sa:nrm(val('f_sa')),joined:new Date().toISOString().slice(0,10)};db.users.push(u);save();login({role:'student',id:u.id})}
+const u={id:'STD-2026-'+k,name:n,ct:c,pw,cls:val('f_cls'),grp:val('f_grp'),sch:val('f_sch').trim(),sq:+val('f_sq'),sa:nrm(val('f_sa')),joined:new Date().toISOString().slice(0,10)};db.users.push(u);db.enrol=db.enrol||{};if(!db.enrol[u.id])db.enrol[u.id]=[];save();login({role:'student',id:u.id})}
 const SQS=['আপনার প্রথম স্কুলের নাম কী?','আপনার মায়ের নাম কী?','আপনার প্রিয় শিক্ষকের নাম কী?','আপনার জন্মস্থান কোথায়?','আপনার প্রিয় বন্ধুর নাম কী?'],nrm=t=>String(t||'').trim().toLowerCase().replace(/\s+/g,' ');
 const genKey=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let k='';const r=new Uint32Array(16);(window.crypto||{getRandomValues:x=>x.forEach((_,i)=>x[i]=Math.random()*4e9)}).getRandomValues(r);for(let i=0;i<16;i++){k+=a[r[i]%a.length];if(i%4==3&&i<15)k+='-'}return k};
 if(db.admin.setup&&!db.admin.rk){db.admin.rk=genKey();db.admin.rkNew=1;save()}
