@@ -134,6 +134,74 @@ body::before{background:#070D20}
 .authc input:focus,.authc select:focus{border-color:#22D3EE;box-shadow:0 0 0 3px rgba(34,211,238,.2)}
 .gmod{position:fixed;inset:0;background:rgba(2,6,23,.75);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}.gbox{background:var(--card);color:var(--ink);border-radius:16px;width:min(92vw,380px);padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}.gtop{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px}.gx{background:none;border:0;color:var(--mut);font-size:1.2rem;cursor:pointer;padding:4px 8px}.gbox .vbox{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:70vh;width:100%}.gbox video{width:100%;height:100%;object-fit:contain;display:block}.vph{position:absolute;inset:0;align-items:center;justify-content:center;color:#fff;background:#0F172A;text-align:center;padding:12px}
 .vidin{margin-top:12px;display:flex;justify-content:center}.vidbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--org);border:1px dashed var(--org);border-radius:999px;padding:4px 12px 4px 4px;font:500 12px 'Hind Siliguri',sans-serif;cursor:pointer;opacity:.9}.vidbtn .vi{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--org);color:#fff;font-size:8px}.vidbtn:hover{opacity:1}.vidbtn:active{transform:scale(.97)}
+.clk{cursor:pointer}.clk:hover td{background:var(--soft)}
+.cimg{height:150px;margin:-16px -16px 12px;border-radius:14px 14px 0 0;background-size:cover;background-position:center}
+.tbio{min-width:40px;min-height:40px;border-radius:50%;border:1px solid rgba(34,211,238,.45);background:rgba(8,16,40,.62);color:#fff;font-size:1.05rem;cursor:pointer;flex:none}
+.hero2{border:1px solid rgba(34,211,238,.35);background:radial-gradient(ellipse at 0% 0%,rgba(34,211,238,.28),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(249,115,22,.2),transparent 40%),linear-gradient(135deg,#0B1B4A 0%,#1E3A8A 55%,#1D4ED8 100%);box-shadow:0 18px 50px rgba(2,6,23,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-120%);animation:hsh 6s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes hsh{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.hero2 h1{font-size:1.65rem;letter-spacing:-.2px;text-shadow:0 2px 18px rgba(34,211,238,.35)}
+.hero2 .pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.hero2 .stat{box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(min-width:900px){.hero2 h1{font-size:2.2rem}}
+.livedot{display:inline-flex;align-items:center;gap:4px;color:var(--bad);font:700 .75rem Inter,sans-serif;animation:ldp 1.6s ease-in-out infinite}
+@keyframes ldp{50%{opacity:.4}}
+.schips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin-top:4px;scrollbar-width:none}.schips::-webkit-scrollbar{display:none}
+.schip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 .9rem 'Hind Siliguri',Inter,sans-serif;cursor:pointer}
+.schip i{width:8px;height:8px;border-radius:50%;background:var(--sc,var(--pri))}
+.schip.on{background:var(--pri);color:#fff;border-color:var(--pri)}.schip.on i{background:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:900px){.sgrid{grid-template-columns:repeat(4,1fr)}}
+.subj{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;cursor:pointer;color:inherit;font:inherit;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:border-color .2s,transform .2s}
+.subj:hover{border-color:var(--sc);transform:translateY(-2px)}
+.subj::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-45%;height:80%;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 35%,transparent),transparent 70%);animation:sjGlow 4s ease-in-out infinite;pointer-events:none}
+.subj::after{content:var(--sym);position:absolute;right:10px;top:6px;font:700 1.5rem Inter,sans-serif;color:var(--sc);opacity:.22;animation:sjFloat 3.5s ease-in-out infinite;pointer-events:none}
+.subj .si{position:relative;z-index:1;font-size:1.35rem;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc);font-weight:700}
+.subj b{position:relative;z-index:1;font-size:.98rem}
+.subj small{position:relative;z-index:1;color:var(--mut);font-size:.8rem}
+.subj.sj-physics::after{animation:sjSpin 9s linear infinite}
+.subj.sj-chem::after{animation:sjPulse 2.6s ease-in-out infinite}
+.subj.sj-bio::after{animation:sjFloat 3s ease-in-out infinite}
+.subj.sj-english::after{animation:sjSlide 4s ease-in-out infinite}
+.subj.sj-ict::after{animation:sjPulse 1.8s steps(2) infinite}
+@keyframes sjFloat{50%{transform:translateY(-6px)}}
+@keyframes sjSpin{to{transform:rotate(360deg)}}
+@keyframes sjPulse{50%{transform:scale(1.15);opacity:.4}}
+@keyframes sjSlide{50%{transform:translateX(-8px)}}
+@keyframes sjGlow{50%{opacity:.85;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.subj::before,.subj::after,.hero2::after,.livedot{animation:none!important}}
+.cimg{}
+.hname{display:block;font:800 2rem Inter,'Hind Siliguri',sans-serif;line-height:1.15;text-shadow:0 2px 18px rgba(34,211,238,.35);margin-top:4px}
+.cbadges{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.cbadge{display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;font:800 1.15rem Inter,'Hind Siliguri',sans-serif;box-shadow:0 6px 18px rgba(249,115,22,.4)}
+.cbadge.g{background:linear-gradient(135deg,#22D3EE,#2563EB)}
+@media(min-width:900px){.hname{font-size:2.8rem}.cbadge{font-size:1.3rem}}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--soft)}
+.wpg{border:1px dashed var(--line);border-radius:12px;padding:12px;margin:10px 0 14px}
+.hname{font:800 2.4rem Inter,'Hind Siliguri',sans-serif;margin-top:2px}
+@media(min-width:900px){.hname{font-size:3.2rem}}
+.cbadges{gap:8px;margin:4px 0 8px}
+.cbadge{padding:4px 12px;font:700 .8rem Inter,'Hind Siliguri',sans-serif;box-shadow:0 3px 10px rgba(249,115,22,.3)}
+.cbadge.g{box-shadow:0 3px 10px rgba(34,211,238,.25)}
+@media(min-width:900px){.cbadge{font-size:.88rem}}
+.kebab{width:40px;height:40px;border-radius:50%;border:1px solid rgba(34,211,238,.45);background:rgba(8,16,40,.62);color:#fff;font:700 1.25rem Inter,sans-serif;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center}
+.gear{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:1.1rem;cursor:pointer;flex:none}
+.trow{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:10px}
+.trow input{width:20px;height:20px;min-height:0;margin:0}
+.kebab svg{width:22px;height:22px;display:block;filter:drop-shadow(0 0 6px rgba(34,211,238,.55))}
+.xbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:1rem;cursor:pointer;flex:none}
+.pop{max-width:560px}
+.pblk{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;background:var(--soft)}
+.plab{display:inline-block;font:700 .78rem Inter,'Hind Siliguri',sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--pri);margin-bottom:10px}
+.pwho{display:flex;align-items:center;gap:16px}
+.pblk .av{width:84px;height:84px;font-size:2rem;flex:none}
+.pname{font:800 1.45rem Inter,'Hind Siliguri',sans-serif;line-height:1.2}
+.psub{color:var(--mut);font-size:.98rem}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pgrid>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pgrid span{display:block;color:var(--mut);font-size:.8rem}
+.pgrid b{display:block;font-size:1.1rem;margin-top:2px;word-break:break-word}
+.pbio{margin-top:16px;white-space:pre-wrap;line-height:1.7;font-size:1rem;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -555,7 +623,7 @@ function cur(){const s=store.get('ma_sess');if(!s)return null;if(s.role==='admin
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=tr(m);document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 const sec=(t,b)=>`<section><h2>${t}</h2>${b}</section>`,init=n=>[...String(n).trim()][0]||'?';
 const gOk=(o,u)=>clsTargets(o.cls).includes(u.cls)&&(!o.grp||o.grp==='All'||o.grp===u.grp),enr=u=>db.enrol[u.id]||[],isEnr=(u,c)=>enr(u).some(x=>x.cid===c);
-Object.assign(S,{dr:{},mq:[],cm:'ai',ls:{sec:'SSC',cls:CLS[0]},fs:'',fj:'',pv:null,ln:null});
+Object.assign(S,{dr:{},mq:[],cm:'ai',ls:{sec:'SSC',cls:CLS[0]},fs:'',fj:'',pv:null,ln:null,ecf:'',scf:'',sv:null,ed:null,bio:false,kimg:null,pop:false,stg:false});
 const MARK='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEyMzA3QSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBBMUI0RCIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTEwMCA4IEwxNzYgMzYgVjEwMCBDMTc2IDE0NiAxNDQgMTc4IDEwMCAxOTQgQzU2IDE3OCAyNCAxNDYgMjQgMTAwIFYzNiBaIiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0xMDAgMTggTDE2NyA0MiBWMTAwIEMxNjcgMTQwIDEzOSAxNjkgMTAwIDE4NCBDNjEgMTY5IDMzIDE0MCAzMyAxMDAgVjQyIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyRDNFRSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI5OCIgcng9IjU0IiByeT0iMjAiLz4KPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijk4IiByeD0iNTQiIHJ5PSIyMCIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMTAwIDk4KSIvPgo8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iOTgiIHJ4PSI1NCIgcnk9IjIwIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgMTAwIDk4KSIvPgo8L2c+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijk4IiByPSIxMSIgZmlsbD0iIzIyRDNFRSIvPgo8Y2lyY2xlIGN4PSIxNTQiIGN5PSI5OCIgcj0iNiIgZmlsbD0iIzIyRDNFRSIvPgo8Y2lyY2xlIGN4PSI3MyIgY3k9IjUxLjIiIHI9IjYiIGZpbGw9IiMyMkQzRUUiLz4KPGNpcmNsZSBjeD0iNzMiIGN5PSIxNDQuOCIgcj0iNiIgZmlsbD0iIzIyRDNFRSIvPjwvc3ZnPgo=';
 const logoEl=()=>`<img class="lg" alt="" src="${db.brand.logo||MARK}">`;
 const avEl=(u,c='av')=>u.photo?`<img class="${c}" alt="" src="${u.photo}">`:(c==='pv'?`<i>${esc(init(u.name))}</i>`:`<div class="${c}">${esc(init(u.name))}</div>`);
@@ -584,7 +652,7 @@ function mpv(){const d=$('#m_pv');if(!d)return;const v=val('m_q');d.style.displa
 function readImg(f,mx=1000,q=.6,mt='image/jpeg'){return new Promise(res=>{const fr=new FileReader();fr.onerror=()=>res('');fr.onload=()=>{const im=new Image();im.onerror=()=>res('');im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL(mt,q))};im.src=fr.result};fr.readAsDataURL(f)})}
 /* ---------- auth ---------- */
 function login(s){store.set('ma_sess',s);S.view='home';S.cls=null;S.fs='';S.fj='';render()}
-function logout(){store.set('ma_sess',null);S.run=null;render()}
+function logout(){store.set('ma_sess',null);S.run=null;S.pop=false;S.bio=false;render()}
 function doLogin(){const c=normPh(val('f_ct')),pw=val('f_pw'),u=db.users.find(x=>normPh(x.ct)===c&&x.pw===pw);u?login({role:'student',id:u.id}):toast('ফোন/ইমেইল বা পাসওয়ার্ড ভুল হয়েছে')}
 function doSignup(){reload();const n=val('f_name').trim(),c=normPh(val('f_ct')),pw=val('f_pw');
 if(!n||!c||pw.length<4)return toast('নাম, ফোন/ইমেইল ও কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন');if(!/^01[3-9]\d{8}$/.test(c))return toast('সঠিক ১১ সংখ্যার ফোন নম্বর দিন (যেমন 017XXXXXXXX)');if(!val('f_sa').trim())return toast('রিকভারি প্রশ্নের উত্তর দিন (পাসওয়ার্ড ভুলে গেলে লাগবে)');
@@ -633,34 +701,39 @@ ${su?`<label class="fl">শ্রেণি</label><select id="f_cls">${CLS.map(c
 /* ---------- shell ---------- */
 const NAV=[['home','🏠','হোম','হোম'],['courses','📚','আমার কোর্স','কোর্স'],['exams','📝','পরীক্ষা ও কুইজ','পরীক্ষা'],['routine','🗓️','রুটিন (Class Routine)','রুটিন'],['results','🏆','ফলাফল','ফলাফল'],['lect','📄','লেকচার শিট','লেকচার'],['profile','👤','প্রোফাইল','প্রোফাইল']];
 function go(v){S.view=v;render();scrollTo(0,0)}
-function chrome(u,body){const a=u.role==='admin';
+function chrome(u,body){const a=u.role==='admin';if(!a)notifyCheck(u);
 return `<header class="top"><div class="wrap"><div class="brand" onclick="go('home')">${logoEl()}<span>${esc(db.brand.name)}</span></div>
 <nav class="links">${a?'':NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')">${n[2]}</button>`).join('')}</nav>
 <span style="flex:1"></span>${langBtn()}
-<button class="chip" onclick="${a?"S.atab='profile';render()":"go('profile')"}">${u.photo?`<img class="pv" alt="" src="${u.photo}">`:`<i>${esc(init(u.name))}</i>`}<span>${esc(u.name)}</span></button>${u.demo?'<button class="btn ghost sm" onclick="exitDemo()">অ্যাডমিনে ফিরুন</button>':''}<button class="btn ghost sm" onclick="logout()">লগআউট</button></div></header>
+<button class="chip" onclick="${a?"S.atab='profile';render()":"go('profile')"}">${u.photo?`<img class="pv" alt="" src="${u.photo}">`:`<i>${esc(init(u.name))}</i>`}<span>${esc(u.name)}</span></button>${u.demo?'<button class="btn ghost sm" onclick="exitDemo()">অ্যাডমিনে ফিরুন</button>':''}<button class="kebab" aria-label="পরিচয়" title="পরিচয়" onclick="S.pop=!S.pop;render()"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="qdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67E8F9"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><ellipse cx="12" cy="17.5" rx="9" ry="2.6" fill="none" stroke="#22D3EE" stroke-opacity=".55" stroke-width="1"/><path d="M12 2.5C8.6 7.1 6 10.6 6 14.2a6 6 0 0012 0c0-3.6-2.6-7.1-6-11.7z" fill="url(#qdg)"/><path d="M9.2 14.3a2.9 2.9 0 002.8 2.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/></svg></button></div></header>
 <main class="wrap">${body}</main>
-${a?'':`<nav class="bottom">${NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[3]}</button>`).join('')}</nav>`}${S.rkv?`<div class="modal"><div class="card"><h3>নতুন রিকভারি কী</h3><p class="mut">এটি সংরক্ষণ করুন। আগের কী আর কাজ করবে না।</p><div class="keybox" style="color:var(--ink)">${esc(S.rkv)}</div><button class="btn blk" onclick="S.rkv=null;render()">সংরক্ষণ করেছি</button></div></div>`:''}${S.pay?payView(u):''}${S.pv?pvView():''}${S.ln?lnView():''}`}
+${a?'':`<nav class="bottom">${NAV.map(n=>`<button class="${S.view===n[0]?'on':''}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[3]}</button>`).join('')}</nav>`}${S.rkv?`<div class="modal"><div class="card"><h3>নতুন রিকভারি কী</h3><p class="mut">এটি সংরক্ষণ করুন। আগের কী আর কাজ করবে না।</p><div class="keybox" style="color:var(--ink)">${esc(S.rkv)}</div><button class="btn blk" onclick="S.rkv=null;render()">সংরক্ষণ করেছি</button></div></div>`:''}${S.pay?payView(u):''}${S.bio?bioView():''}${S.pop?popView(u):''}${S.stg?settingsView(u):''}${S.pv?pvView():''}${S.ln?lnView():''}`}
 /* ---------- student cards ---------- */
 function examCard(e,u){const d=db.results.find(r=>r.sid===u.id&&r.eid===e.id);
-return `<div class="card"><div class="row"><span class="tag">${esc(e.subject)}</span><span class="badge ${e.free?'free':'paid'}">${e.free?'Free':'Paid'}</span></div><h3>${esc(e.title)}</h3>
+return `<div class="card"><div class="row"><span class="tag">${esc(e.subject)}</span>${isLive(e)?'<span class="livedot">● LIVE</span>':''}<span class="badge ${e.free?'free':'paid'}">${e.free?'Free':'Paid'}</span></div><h3>${esc(e.title)}</h3>
 <div class="chips"><span>${typeLbl(e.type)}</span>${e.type!=='written'?`<span>প্রশ্ন ${bn(e.qs.length)}</span>`:''}<span>সময় ${bn(e.dur)} মিনিট</span><span>নম্বর ${bn(tot(e))}</span></div>
 <div class="cdw">আজকের জন্য বাকি <b class="cd mono" data-end="${e.status==='sched'&&e.en?e.en:midnight()}"></b></div>
 ${d?`<button class="btn blk" onclick="openRv('${d.id}')">ফলাফল দেখুন</button>`:`<button class="btn org blk" onclick="startExam('${e.id}')">পরীক্ষা শুরু করুন (Start Exam) →</button>`}</div>`}
 const liveExams=u=>{const l=db.exams.filter(e=>gOk(e,u)&&isLive(e)&&pass(e.cls,e.subject));return l.length?`<div class="g">${l.map(e=>examCard(e,u)).join('')}</div>`:`<div class="empty">${esc(S.cls)} শ্রেণির জন্য এখন কোনো লাইভ পরীক্ষা নেই।</div>`};
 function myCourses(u){const l=enr(u).map(x=>({x,c:db.courses.find(c=>c.id===x.cid)})).filter(o=>o.c&&gOk(o.c,u)&&pass(o.c.cls,o.c.sub));
-return l.length?`<div class="g">${l.map(({x,c})=>`<div class="card"><div class="ch" style="background:linear-gradient(135deg,${c.g[0]},${c.g[1]})"><div class="row"><span class="badge">${esc(c.batch)}</span><span class="badge">এনরোলড ✓</span></div><h3>${esc(c.t)}</h3></div>
+return l.length?`<div class="g">${l.map(({x,c})=>`<div class="card"><div class="ch" style="${chBg(c)}"><div class="row"><span class="badge">${esc(c.batch)}</span><span class="badge">এনরোলড ✓</span></div><h3>${esc(c.t)}</h3></div>
 <div class="row"><span class="mut">অগ্রগতি</span><b class="mono">${bn(x.p)}%</b></div><div class="bar"><i style="width:${x.p}%"></i></div>
 <div class="two"><button class="btn blk" onclick="classGo('${c.id}')">ক্লাস করুন</button><button class="btn ghost blk" onclick="lectGo('${c.id}')">লেকচার নোট</button></div></div>`).join('')}</div>`:`<div class="empty">এখনো কোনো কোর্সে ভর্তি হননি। নিচ থেকে একটি কোর্স বেছে নিন।</div>`}
 function market(u){const l=db.courses.filter(c=>gOk(c,u)&&!isEnr(u,c.id)&&pass(c.cls,c.sub));
-return l.length?`<div class="g">${l.map(c=>`<div class="card"><span class="tag">${esc(c.batch)}</span><h3 style="margin-top:8px">${esc(c.t)}</h3><ul class="f">${c.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="price">৳${bn(c.price.toLocaleString('en-US'))}</div>${db.pays.some(x=>x.sid===u.id&&x.cid===c.id&&x.status==='pending')?'<button class="btn ghost blk" disabled>⏳ পেমেন্ট যাচাই চলছে</button>':`<button class="btn org blk" onclick="S.pay={cid:'${c.id}'};render()">এনরোল করুন (bKash / Nagad)</button>`}</div>`).join('')}</div>`:`<div class="empty">${esc(S.cls)} শ্রেণিতে নতুন কোনো কোর্স নেই।</div>`}
+return l.length?`<div class="g">${l.map(c=>`<div class="card">${cimg(c)}<span class="tag">${esc(c.batch)}</span><h3 style="margin-top:8px">${esc(c.t)}</h3><ul class="f">${c.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="price">৳${bn(c.price.toLocaleString('en-US'))}</div>${db.pays.some(x=>x.sid===u.id&&x.cid===c.id&&x.status==='pending')?'<button class="btn ghost blk" disabled>⏳ পেমেন্ট যাচাই চলছে</button>':`<button class="btn org blk" onclick="S.pay={cid:'${c.id}'};render()">এনরোল করুন (bKash / Nagad)</button>`}</div>`).join('')}</div>`:`<div class="empty">${esc(S.cls)} শ্রেণিতে নতুন কোনো কোর্স নেই।</div>`}
 function results(u,n){const l=db.results.filter(r=>r.sid===u.id).sort((a,b)=>b.at-a.at).slice(0,n);
 return l.length?`<div class="g">${l.map(r=>`<div class="card"><h3>${esc(r.title)}</h3><div class="res"><span class="score">${bn(fin(r))}/${bn(r.total)}</span><span>🏆 মেরিট: ${esc(rk(r))}</span></div><div style="margin-top:10px"><button class="btn ghost blk" onclick="openRv('${r.id}')">বিস্তারিত উত্তরপত্র ও ব্যাখ্যা দেখুন</button></div></div>`).join('')}</div>`:`<div class="empty">এখনো কোনো পরীক্ষা দেননি। একটি লাইভ পরীক্ষা দিয়ে শুরু করুন।</div>`}
-function home(u){const rs=db.results.filter(r=>r.sid===u.id),best=bestRk(rs);
-return `<div class="hero"><canvas class="fx"></canvas><h1>স্বাগতম, ${esc(u.name)}! 👋</h1><span class="pill">${esc(u.id)} · ${esc(u.cls)} · ${esc(u.grp)}</span>
-<div class="cta"><button class="btn org" onclick="go('exams')">লাইভ পরীক্ষায় অংশ নিন</button><button class="btn ghost" onclick="go('courses')">কোর্সসমূহ দেখুন</button></div>
+const SJ={math:['∑','#2563EB','π'],physics:['⚛','#0EA5E9','Ψ'],chem:['⬡','#16A34A','H₂O'],bio:['🧬','#059669','DNA'],bangla:['অ','#DB2777','অ'],english:['A','#7C3AED','Aa'],ict:['01','#0891B2','01'],gen:['✦','#F97316','✦']};
+const subjKey=n=>/উচ্চতর|গণিত/.test(n)?'math':/পদার্থ/.test(n)?'physics':/রসায়ন/.test(n)?'chem':/জীব/.test(n)?'bio':/বাংলা/.test(n)?'bangla':/ইংরেজি|English/i.test(n)?'english':/ICT/i.test(n)?'ict':'gen';
+function pickSubj(i){S.fj=i<0?'':SEC[secOf(cur().cls)].subs[i];go('exams')}
+function subjChips(u){const subs=SEC[secOf(u.cls)].subs;return `<div class="schips" role="group" aria-label="বিষয় ফিল্টার"><button class="schip ${!S.fj?'on':''}" onclick="pickSubj(-1)">সব বিষয়</button>${subs.map((s,i)=>{const k=subjKey(s);return `<button class="schip ${S.fj===s?'on':''}" style="--sc:${SJ[k][1]}" onclick="pickSubj(${i})"><i></i>${esc(s)}</button>`}).join('')}</div>`}
+function subjHub(u){const subs=SEC[secOf(u.cls)].subs;return `<div class="sgrid">${subs.map((s,i)=>{const k=subjKey(s),n=db.exams.filter(e=>gOk(e,u)&&isLive(e)&&e.subject===s).length;return `<button class="subj sj-${k}" style="--sc:${SJ[k][1]};--sym:'${SJ[k][2]}'" onclick="pickSubj(${i})"><span class="si">${SJ[k][0]}</span><b>${esc(s)}</b><small>${n?bn(n)+' টি লাইভ পরীক্ষা':'এখন কোনো লাইভ নেই'}</small></button>`}).join('')}</div>`}
+function home(u){S.fj='';const rs=db.results.filter(r=>r.sid===u.id),best=bestRk(rs);
+return `<div class="hero hero2"><canvas class="fx"></canvas><h1>স্বাগতম,<span class="hname">${esc(u.name)} 👋</span></h1><div class="cbadges"><span class="cbadge">${esc(u.cls)}</span><span class="cbadge g">${esc(u.grp)}</span></div><p style="margin:0 0 14px;color:#CFE0FF">আইডি: <span class="mono">${esc(u.id)}</span></p>
+<div class="cta"><button class="btn ghost" onclick="go('courses')">কোর্সসমূহ দেখুন</button></div>
 <div class="stats"><div class="stat"><b>${bn(enr(u).length)}</b><span>এনরোলড কোর্স</span></div><div class="stat"><b>${bn(rs.length)}</b><span>সম্পন্ন পরীক্ষা</span></div><div class="stat"><b>${best}</b><span>সেরা মেরিট পজিশন</span></div></div></div>
 <div class="notice"><span class="badge">📢 নোটিশ</span><span>আজকের লাইভ পরীক্ষা চলছে — রাত ১২টার আগে শেষ করুন। সাপ্তাহিক মডেল টেস্ট প্রতি শুক্রবার।</span></div>
-${sec('আজকের লাইভ পরীক্ষা',liveExams(u))}${sec('আমার ব্যাচ ও কোর্স',myCourses(u))}${sec('নতুন কোর্সে ভর্তি হন',market(u))}${sec('সাম্প্রতিক ফলাফল',results(u,2))}`}
+${sec('আজকের লাইভ পরীক্ষা',liveExams(u))}${sec('বিষয় অনুযায়ী পরীক্ষা',subjHub(u))}${sec('আমার ব্যাচ ও কোর্স',myCourses(u))}${sec('নতুন কোর্সে ভর্তি হন',market(u))}${sec('সাম্প্রতিক ফলাফল',results(u,2))}`}
 function classGo(cid){const x=enr(cur()).find(o=>o.cid===cid);x.p=Math.min(100,x.p+10);save();toast('ক্লাস সম্পন্ন — অগ্রগতি বাড়ল');render()}
 /* ---------- payment ---------- */
 const tk=n=>'৳'+bn(Number(n).toLocaleString('en-US'));
@@ -701,23 +774,23 @@ function runView(){const r=S.run,e=r.e,u=cur();
 return `<div class="run"><div class="runtop"><b>${esc(e.title)}</b>${langBtn()}<span class="mono tm tmr"></span></div><div class="wrap" style="padding-top:16px">
 <div class="card info"><div class="two"><div><span class="mut">শিক্ষার্থী</span><br><b>${esc(u.name)}</b></div><div><span class="mut">আইডি</span><br><b class="mono">${esc(u.id)}</b></div><div><span class="mut">শ্রেণি ও বিষয়</span><br><b>${esc(e.cls)} · ${esc(e.subject)}</b></div><div><span class="mut">মোট নম্বর</span><br><b class="mono">${bn(tot(e))}</b></div></div><div class="row" style="margin:10px 0 0"><span class="mut">⏱ বাকি সময়</span><b class="mono tm tmr"></b></div></div>
 ${e.type!=='written'?e.qs.map((q,i)=>`<div class="card" data-q="${i}" style="margin-top:12px"><p class="qn">${bn(i+1)}. · নম্বর ${bn(q.m||1)}</p><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${r.a[i]===k?'sel':''}" onclick="pick(${i},${k})"><span>${OPL()[k]||k+1}</span>${esc(o)}</div>`).join('')}</div>`).join(''):''}
-${e.type!=='mcq'?`<div class="card" style="margin-top:12px"><h3>রিটেন অংশ (নম্বর ${bn(e.wm)})</h3><div class="wq">${esc(e.wq)}</div><label class="fl">খাতার ছবি তুলে আপলোড করুন (ক্যামেরা)</label><input type="file" accept="image/*" capture="environment" onchange="addImgs(this)"><label class="fl">অথবা গ্যালারি থেকে একাধিক ছবি বাছুন</label><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div id="thumbs" class="thumbs">${thumbs()}</div></div>`:''}
+${e.type!=='mcq'?`<div class="card" style="margin-top:12px"><h3>রিটেন অংশ (নম্বর ${bn(e.wm)})</h3><div class="wq">${esc(e.wq)}</div><label class="fl">লেখা উত্তর (ঐচ্ছিক)</label><textarea id="w_txt" class="sm" oninput="S.run.txt=this.value">${esc(r.txt||'')}</textarea><label class="fl">খাতার ছবি তুলে আপলোড করুন (ক্যামেরা)</label><input type="file" accept="image/*" capture="environment" onchange="addImgs(this)"><label class="fl">অথবা গ্যালারি থেকে একাধিক ছবি বাছুন</label><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div id="thumbs" class="thumbs">${thumbs()}</div></div>`:''}
 <div style="margin:16px 0 24px"><button class="btn org blk" onclick="submitExam()">পরীক্ষা জমা দিন (Submit Exam)</button></div></div></div>`}
 function submitExam(force){const r=S.run,u=cur();if(!r)return;const e=r.e;
 if(e.type==='written'&&!r.imgs.length&&force!==true)return toast('খাতার অন্তত একটি ছবি আপলোড করুন');
 let sc=0;if(e.type!=='written')e.qs.forEach((q,i)=>{if(r.a[i]===q.a)sc+=q.m||1});
 const res={id:'R'+Date.now(),sid:u.id,eid:e.id,title:e.title,score:sc,total:tot(e),ans:r.a,qs:e.type==='written'?[]:e.qs,at:Date.now()};
-if(e.type!=='mcq')res.w={max:e.wm,q:e.wq,imgs:r.imgs,got:null,fb:''};
+if(e.type!=='mcq')res.w={max:e.wm,q:e.wq,imgs:r.imgs,got:null,fb:'',txt:(r.txt||'').trim()};
 db.results.push(res);save();S.run=null;S.rv=res.id;S.view='review';render();scrollTo(0,0)}
 function openRv(id){S.rv=id;go('review')}
 function review(u){const r=db.results.find(x=>x.id===S.rv&&x.sid===u.id);if(!r)return `<div class="empty">উত্তরপত্র পাওয়া যায়নি।</div>`;
 return `<h2>${esc(r.title)}</h2><div class="card"><div class="res"><span class="score">${bn(fin(r))}/${bn(r.total)}</span><span>🏆 মেরিট: ${esc(rk(r))}</span></div>${r.w?`<p class="x">${r.w.got==null?'রিটেন খাতা মূল্যায়নের অপেক্ষায় আছে — প্রকাশিত হলে চূড়ান্ত নম্বর ও মেরিট দেখা যাবে।':`রিটেন নম্বর: ${bn(r.w.got)}/${bn(r.w.max)}${r.w.fb?' · মন্তব্য: '+esc(r.w.fb):''}`}</p>`:''}</div>
 ${r.qs.map((q,i)=>`<div class="card" style="margin-top:12px"><p class="qn">প্রশ্ন ${bn(i+1)}</p><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${k===q.a?'ok':r.ans[i]===k?'no':''}"><span>${OPL()[k]||k+1}</span>${esc(o)}${k===q.a?' ✓':r.ans[i]===k?' ✗':''}</div>`).join('')}${r.ans[i]==null?'<p class="x">আপনি উত্তর দেননি।</p>':''}${q.x?`<p class="x">ব্যাখ্যা: ${esc(q.x)}</p>`:''}</div>`).join('')}
-${r.w?`<div class="card" style="margin-top:12px"><h3>আপনার জমা দেওয়া খাতা</h3><div class="wq">${esc(r.w.q)}</div><div class="thumbs">${r.w.imgs.map(d=>`<div class="th"><img alt="" src="${d}"></div>`).join('')}</div></div>`:''}
+${r.w?`<div class="card" style="margin-top:12px"><h3>আপনার জমা দেওয়া খাতা</h3>${r.w.txt?`<p class="mut" style="margin:0">আপনার লেখা উত্তর:</p><div class="wq">${esc(r.w.txt)}</div>`:''}<div class="wq">${esc(r.w.q)}</div><div class="thumbs">${r.w.imgs.map(d=>`<div class="th"><img alt="" src="${d}"></div>`).join('')}</div></div>`:''}
 <div style="margin-top:14px"><button class="btn blk" onclick="go('results')">সব ফলাফলে ফিরুন</button></div>`}
 /* ---------- student profile ---------- */
 function profile(u){const rs=db.results.filter(r=>r.sid===u.id),ps=db.pays.filter(p=>p.sid===u.id);
-return `<h2>আমার প্রোফাইল</h2><div class="g"><div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="avwrap">${avEl(u)}<label class="avbtn">📷 ${u.photo?'ছবি পরিবর্তন':'ছবি আপলোড'}<input type="file" accept="image/*" hidden onchange="upPhoto(this)"></label>${u.photo?'<button class="avbtn" style="color:var(--bad)" onclick="delPhoto()">মুছুন</button>':''}</div><div><h3 style="margin:0">${esc(u.name)}</h3><span class="mono">${esc(u.id)}</span></div></div>
+return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">আমার প্রোফাইল</h2><button class="gear" aria-label="সেটিংস" title="সেটিংস" onclick="S.stg=true;render()">⚙️</button></div><div class="g"><div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="avwrap">${avEl(u)}<label class="avbtn">📷 ${u.photo?'ছবি পরিবর্তন':'ছবি আপলোড'}<input type="file" accept="image/*" hidden onchange="upPhoto(this)"></label>${u.photo?'<button class="avbtn" style="color:var(--bad)" onclick="delPhoto()">মুছুন</button>':''}</div><div><h3 style="margin:0">${esc(u.name)}</h3><span class="mono">${esc(u.id)}</span></div></div>
 <p class="mut">${esc(u.cls)} · ${esc(u.grp)}${u.sch?'<br>🏫 '+esc(u.sch):''}<br>${esc(u.ct)}<br>যোগদান: ${esc(u.joined)}</p>
 <div class="chips"><span>কোর্স ${bn(enr(u).length)}</span><span>পরীক্ষা ${bn(rs.length)}</span><span>সেরা মেরিট ${bestRk(rs)}</span></div></div>
 <div class="card"><h3>প্রোফাইল সম্পাদনা</h3><label class="fl">নাম</label><input id="e_n" value="${esc(u.name)}"><label class="fl">ফোন / ইমেইল</label><input id="e_c" value="${esc(u.ct)}">
@@ -738,7 +811,7 @@ function lnView(){const x=db.lect.find(l=>l.id===S.ln);if(!x){S.ln=null;return '
 function studentView(u){const v=S.view;
 if(v==='home')return home(u);
 if(v==='courses')return fbar()+sec('আমার ব্যাচ ও কোর্স',myCourses(u))+sec('নতুন কোর্সে ভর্তি হন',market(u));
-if(v==='exams')return fbar()+sec('লাইভ পরীক্ষা ও কুইজ',liveExams(u));
+if(v==='exams')return subjChips(u)+(S.fj?'':sec('বিষয় বেছে নিন',subjHub(u)))+sec(S.fj?'লাইভ পরীক্ষা — '+S.fj:'লাইভ পরীক্ষা ও কুইজ',liveExams(u));
 if(v==='routine')return sec('ক্লাস ও পরীক্ষার রুটিন',routineView(u));
 if(v==='lect')return fbar()+sec('লেকচার শিট লাইব্রেরি',lectLib());
 if(v==='results')return sec('আমার ফলাফল',results(u,99));
@@ -777,7 +850,7 @@ if(e.type!=='mcq'&&(!e.wq||!e.wm))return toast('রিটেন প্রশ্�
 if(!e.free&&!e.cid)return toast('পেইড পরীক্ষার জন্য একটি কোর্স বাছুন');
 if(e.status==='sched'&&!e.st)return toast('শুরুর সময় দিন');
 if(e.status==='sched'&&e.en&&e.en<=e.st)return toast('শেষের সময় শুরুর পরে হতে হবে');
-db.exams.push(e);save();S.dr={};S.mq=[];S.atab='exams';toast('পরীক্ষা সংরক্ষিত হয়েছে');render()}
+const old=S.ed&&db.exams.find(x=>x.id===S.ed);if(old){e.id=old.id;e.boost=old.boost||0;Object.assign(old,e)}else db.exams.push(e);S.ed=null;save();S.dr={};S.mq=[];S.atab='exams';toast(old?'পরীক্ষা হালনাগাদ ও পুনঃপ্রকাশ হয়েছে':'পরীক্ষা সংরক্ষিত হয়েছে');render()}
 function pvView(){const e=S.pv;return `<div class="modal top"><div class="card w"><div class="row"><h3 style="margin:0">প্রিভিউ: ${esc(e.title||'(নাম নেই)')}</h3><button class="btn ghost sm" onclick="S.pv=null;render()">বন্ধ</button></div>
 <div class="chips"><span>${esc(e.cls)}</span><span>${esc(e.subject)}</span><span>${typeLbl(e.type)}</span><span>নম্বর ${bn(tot(e))}</span><span>সময় ${bn(e.dur)} মি.</span><span>${esc(stLbl(e))}</span></div>
 ${e.qs.map((q,i)=>`<div class="card" style="margin-top:10px"><p class="qn">প্রশ্ন ${bn(i+1)} · নম্বর ${bn(q.m||1)}</p><h3>${esc(q.q)}</h3>${q.o.map((o,k)=>`<div class="opt ${k===q.a?'ok':''}"><span>${OPL()[k]||k+1}</span>${esc(o)}${k===q.a?' ✓':''}</div>`).join('')}${q.x?`<p class="x">ব্যাখ্যা: ${esc(q.x)}</p>`:''}</div>`).join('')}
@@ -788,7 +861,7 @@ const ai=`<div class="card" style="margin-top:12px"><h3>AI দিয়ে প�
 const man=`<div class="card" style="margin-top:12px"><h3>নতুন প্রশ্ন যোগ করুন</h3>${mtool()}<label class="fl">প্রশ্ন</label><textarea id="m_q" class="sm" oninput="mpv()"></textarea><div id="m_pv" class="wq" style="display:none"></div>${[0,1,2,3].map(k=>`<label class="fl">অপশন ${OPL()[k]}</label><input id="m_o${k}">`).join('')}
 <div class="two"><div><label class="fl">সঠিক উত্তর</label><select id="m_a">${[0,1,2,3].map(k=>`<option value="${k}">${OPL()[k]}</option>`).join('')}</select></div><div><label class="fl">নম্বর</label><input id="m_m" type="number" min="1" value="1"></div></div>
 <label class="fl">ব্যাখ্যা (ঐচ্ছিক)</label><input id="m_x"><div style="margin-top:12px"><button class="btn blk" onclick="addMq()">প্রশ্ন যোগ করুন</button></div></div>`;
-return `<div class="tabs" style="margin-top:0"><button class="${S.cm==='ai'?'on':''}" onclick="grab();S.cm='ai';render()">AI JSON ইমপোর্ট</button><button class="${S.cm==='man'?'on':''}" onclick="grab();S.cm='man';render()">ম্যানুয়াল প্রশ্ন তৈরি</button></div>
+return `${S.ed?`<div class="card" style="margin-bottom:12px;border-color:var(--org)"><b>সম্পাদনা মোড</b> — সংরক্ষণ করলে এই পরীক্ষাটি আপডেট ও পুনঃপ্রকাশ হবে (শ্রেণি, প্রশ্ন ও সময়সূচি বদলানো যাবে)।<div style="margin-top:8px"><button class="btn ghost sm" onclick="cancelEdit()">বাতিল</button></div></div>`:''}<div class="tabs" style="margin-top:0"><button class="${S.cm==='ai'?'on':''}" onclick="grab();S.cm='ai';render()">AI JSON ইমপোর্ট</button><button class="${S.cm==='man'?'on':''}" onclick="grab();S.cm='man';render()">ম্যানুয়াল প্রশ্ন তৈরি</button></div>
 <div class="card"><h3>পরীক্ষার সেটিংস</h3><label class="fl">পরীক্ষার নাম</label><input id="d_title" value="${esc(D('title'))}">
 <div class="two"><div><label class="fl">শ্রেণি</label>${selH('cls',EXAM_CLS.map(x=>[x[0],x[0]]),D('cls'),0).replace('<select id="d_cls"','<select id="d_cls" onchange="grab();S.dr.sub=\'\';S.dr.cid=\'\';render()"')}</div><div><label class="fl">বিষয় (${secOf(D('cls'))})</label>${selH('sub',subs.map(c=>[c,c]),sub)}</div></div>
 <label class="fl">গ্রুপ</label>${selH('grp',[['All','All (সব গ্রুপ)'],...GRP.map(g=>[g,g])],D('grp'))}<label class="fl">পরীক্ষার ধরন</label>${selH('type',[['mcq','MCQ পরীক্ষা'],['written','রিটেন পরীক্ষা (Written — Photo Submission)'],['both','MCQ + রিটেন (Both)']],t,1)}
@@ -797,21 +870,22 @@ return `<div class="tabs" style="margin-top:0"><button class="${S.cm==='ai'?'on'
 <label class="fl">অ্যাক্টিভেশন</label>${selH('status',[['live','এখনই চালু করুন (Go Live Now)'],['sched','নির্দিষ্ট সময় নির্ধারণ করুন (Schedule)'],['draft','বন্ধ রাখুন (Draft / Inactive)']],stt,1)}
 ${stt==='sched'?`<div class="two"><div><label class="fl">শুরু</label><input id="d_st" type="datetime-local" value="${esc(D('st'))}"></div><div><label class="fl">শেষ</label><input id="d_en" type="datetime-local" value="${esc(D('en'))}"></div></div>`:''}</div>
 ${t!=='written'?(S.cm==='ai'?ai:man):''}
-${t!=='mcq'?`<div class="card" style="margin-top:12px"><h3>রিটেন প্রশ্ন</h3>${mtool()}<label class="fl">প্রশ্ন / নির্দেশনা</label><textarea id="d_wq" class="sm">${esc(D('wq'))}</textarea><label class="fl">রিটেন মোট নম্বর</label><input id="d_wm" type="number" min="1" value="${esc(D('wm'))}"></div>`:''}
+${t!=='mcq'?`<div class="card" style="margin-top:12px"><h3>রিটেন প্রশ্ন</h3><div class="wpg"><h3 style="font-size:.95rem">🤖 AI প্রম্পট জেনারেটর</h3><label class="fl">টপিক / অধ্যায়</label><input id="w_tp" placeholder="যেমন: নিউটনের গতিসূত্র"><div class="two"><div><label class="fl">প্রশ্ন সংখ্যা</label><input id="w_n" type="number" min="1" value="3"></div><div><label class="fl">মোট নম্বর</label><input id="w_mk" type="number" min="1" value="10"></div></div><div class="two" style="margin-top:10px"><button class="btn ghost blk" onclick="wpGen()">প্রম্পট তৈরি করুন</button><button class="btn ghost blk" onclick="copyWp()">প্রম্পট কপি করুন</button></div><textarea id="w_prompt" class="sm" style="margin-top:10px;min-height:120px" placeholder="তৈরি হওয়া প্রম্পট এখানে দেখা যাবে"></textarea><p class="mut" style="margin:6px 0 0">এই প্রম্পট AI-কে দিয়ে প্রশ্ন বানিয়ে নিচের "প্রশ্ন / নির্দেশনা" বক্সে পেস্ট করুন।</p></div>${mtool()}<label class="fl">প্রশ্ন / নির্দেশনা</label><textarea id="d_wq" class="sm">${esc(D('wq'))}</textarea><label class="fl">রিটেন মোট নম্বর</label><input id="d_wm" type="number" min="1" value="${esc(D('wm'))}"></div>`:''}
 ${t!=='written'?`<div class="card" style="margin-top:12px"><h3>MCQ প্রশ্নের তালিকা (<span id="mqn">${bn(S.mq.length)}</span>)</h3>${S.mq.length?'<button class="btn bad sm" onclick="clearAllQs()" style="margin-bottom:10px">সব প্রশ্ন ডিলিট করুন</button>':''}<div id="mq_list">${mqList()}</div></div>`:''}
-<div class="two" style="margin-top:12px"><button class="btn ghost blk" onclick="previewDraft()">প্রিভিউ দেখুন (Preview Exam)</button><button class="btn org blk" onclick="saveExam()">পরীক্ষা সংরক্ষণ করুন</button></div>`}
+<div class="two" style="margin-top:12px"><button class="btn ghost blk" onclick="previewDraft()">প্রিভিউ দেখুন (Preview Exam)</button><button class="btn org blk" onclick="saveExam()">${S.ed?'পরিবর্তন সংরক্ষণ ও পুনঃপ্রকাশ':'পরীক্ষা সংরক্ষণ করুন'}</button></div>`}
 function delExam(id){db.exams=db.exams.filter(e=>e.id!==id);save();render()}
 function setSt(id,v){db.exams.find(e=>e.id===id).status=v;save();render()}
 function setBoost(id){db.exams.find(e=>e.id===id).boost=Math.max(0,Math.floor(+val('bo_'+id))||0);save();toast('অংশগ্রহণকারী সংখ্যা হালনাগাদ হয়েছে');render()}
-function examsTab(){const l=db.exams.filter(e=>pass(e.cls,e.subject));
-return fbar()+(l.length?`<div class="g" style="margin-top:14px">${l.map(e=>`<div class="card"><div class="row"><span class="tag">${esc(e.subject)}</span><span class="badge ${e.free?'free':'paid'}">${e.free?'Free':'Paid'}</span></div><h3>${esc(e.title)}</h3>
+function examsTab(){const l=db.exams.filter(e=>pass(e.cls,e.subject)&&(!S.ecf||clsTargets(e.cls).includes(S.ecf)));
+const cf=`<label class="fl">শ্রেণি / লেভেল</label><select aria-label="শ্রেণি" onchange="S.ecf=this.value;render()">${[['','সব (All)'],[CLS[0],'Class 9'],[CLS[1],'Class 10'],[CLS[2],'Inter 1st Year (HSC 1st Year)'],[CLS[3],'Inter 2nd Year (HSC 2nd Year)']].map(x=>`<option value="${x[0]}" ${S.ecf===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+return cf+fbar()+(l.length?`<div class="g" style="margin-top:14px">${l.map(e=>`<div class="card"><div class="row"><span class="tag">${esc(e.subject)}</span><span class="badge ${e.free?'free':'paid'}">${e.free?'Free':'Paid'}</span></div><h3>${esc(e.title)}</h3>
 <div class="chips"><span>${esc(e.cls)} · ${esc(e.grp||'All')}</span><span>${typeLbl(e.type)}</span><span>নম্বর ${bn(tot(e))}</span><span>${esc(stLbl(e))}</span><span>অংশগ্রহণ ${bn(db.results.filter(r=>r.eid===e.id).length)} + ${bn(e.boost||0)}</span></div>
 <label class="fl">ভার্চুয়াল অংশগ্রহণকারী (+) — মেরিট পজিশন মোট সংখ্যা অনুযায়ী স্কেল হবে; ১০০% পেলে সবসময় ১ম</label><div class="two"><input id="bo_${e.id}" type="number" min="0" value="${e.boost||0}"><button class="btn ghost blk" onclick="setBoost('${e.id}')">সংরক্ষণ</button></div>
 <div class="two" style="margin-top:8px"><button class="btn ghost blk" onclick="previewExam('${e.id}')">প্রিভিউ</button><button class="btn ghost blk" onclick="setSt('${e.id}','${e.status==='live'?'draft':'live'}')">${e.status==='live'?'বন্ধ করুন':'চালু করুন'}</button></div>
-<div style="margin-top:8px"><button class="btn bad blk" onclick="delExam('${e.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">কোনো পরীক্ষা নেই।</div>')}
+<div class="two" style="margin-top:8px"><button class="btn ghost blk" onclick="editExam('${e.id}')">সম্পাদনা (Edit)</button><button class="btn bad blk" onclick="delExam('${e.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">কোনো পরীক্ষা নেই।</div>')}
 function pubW(id){const r=db.results.find(x=>x.id===id),v=val('wm_'+id),n=+v;if(v===''||isNaN(n)||n<0||n>r.w.max)return toast('০ থেকে '+bn(r.w.max)+' এর মধ্যে নম্বর দিন');r.w.got=n;r.w.fb=val('wf_'+id).trim();save();toast('স্কোর প্রকাশিত হয়েছে');render()}
 function writtenTab(){const l=db.results.filter(r=>r.w).sort((a,b)=>(a.w.got==null?0:1)-(b.w.got==null?0:1)||b.at-a.at);
-return l.length?`<div class="g">${l.map(r=>{const s=db.users.find(x=>x.id===r.sid)||{};return `<div class="card"><div class="row"><b>${esc(s.name||r.sid)}</b><span class="badge ${r.w.got==null?'':'free'}">${r.w.got==null?'অপেক্ষমাণ':'প্রকাশিত'}</span></div><p class="mut" style="margin:0">${esc(r.sid)} · ${esc(r.title)}</p><div class="wq">${esc(r.w.q)}</div>
+return l.length?`<div class="g">${l.map(r=>{const s=db.users.find(x=>x.id===r.sid)||{};return `<div class="card"><div class="row"><b>${esc(s.name||r.sid)}</b><span class="badge ${r.w.got==null?'':'free'}">${r.w.got==null?'অপেক্ষমাণ':'প্রকাশিত'}</span></div><p class="mut" style="margin:0">${esc(r.sid)} · ${esc(r.title)}</p>${r.w.txt?`<p class="mut" style="margin:0">লেখা উত্তর:</p><div class="wq">${esc(r.w.txt)}</div>`:''}<div class="wq">${esc(r.w.q)}</div>
 <div class="thumbs big">${r.w.imgs.map(d=>`<div class="th"><img alt="" src="${d}"></div>`).join('')||'<span class="mut">কোনো ছবি নেই</span>'}</div>
 <label class="fl">প্রাপ্ত নম্বর (সর্বোচ্চ ${bn(r.w.max)})</label><input id="wm_${r.id}" type="number" min="0" max="${r.w.max}" value="${r.w.got==null?'':r.w.got}"><label class="fl">মন্তব্য</label><input id="wf_${r.id}" value="${esc(r.w.fb)}"><div style="margin-top:12px"><button class="btn org blk" onclick="pubW('${r.id}')">স্কোর প্রকাশ করুন</button></div></div>`}).join('')}</div>`:'<div class="empty">রিটেন পরীক্ষার কোনো জমা নেই।</div>'}
 function saveLect(){const t=val('l_t').trim(),lk=val('l_l').trim(),nt=val('l_n').trim(),f=($('#l_f').files||[])[0];
@@ -840,9 +914,41 @@ function resetLogo(){db.brand.logo='';save();render()}
 function saveAdmin(){Object.assign(db.admin,{name:val('m_n').trim()||db.admin.name,desig:val('m_d'),email:val('m_e')});if(val('m_p'))db.admin.pw=val('m_p');save();toast('প্রোফাইল হালনাগাদ হয়েছে');render()}
 S.kc=CLS[1];S.sq='';
 const ksubs=()=>SEC[secOf(S.kc)].subs.map(x=>`<label style="display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:2px 12px;min-height:40px"><input type="checkbox" class="k_s" value="${esc(x)}" style="width:auto;min-height:0">${esc(x)}</label>`).join('');
-function addCourse(){const t=val('k_t').trim(),subs=[...document.querySelectorAll('.k_s:checked')].map(x=>x.value),cl=val('k_c'),G=[['#2563EB','#0F172A'],['#7C3AED','#1E1B4B'],['#0891B2','#0F172A'],['#EA580C','#7C2D12']];
+function upCourseImg(d){if(!window.fbUpload)throw new Error('storage not ready');return window.fbUpload('course-images/c'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',d)}
+const cimg=c=>c.img?`<div class="cimg" style="background-image:url('${esc(c.img)}')"></div>`:'';
+const chBg=c=>c.img?`background:linear-gradient(135deg,${c.g[0]}cc,${c.g[1]}ee),url('${esc(c.img)}') center/cover;min-height:120px`:`background:linear-gradient(135deg,${c.g[0]},${c.g[1]})`;
+async function pickKimg(i){const f=i.files&&i.files[0];if(!f)return;if(!/^image\//.test(f.type))return toast('শুধু ছবি ফাইল দিন');const d=await readImg(f,900,.82,'image/jpeg');if(!d)return toast('ছবি পড়া যায়নি');S.kimg=d;const p=$('#k_prev');if(p)p.innerHTML=`<img src="${d}" alt="" style="width:100%;border-radius:10px;margin-top:8px">`}
+async function setCourseImg(id,i){const f=i.files&&i.files[0];if(!f)return;const d=await readImg(f,900,.82,'image/jpeg');if(!d)return toast('ছবি পড়া যায়নি');try{toast('ছবি আপলোড হচ্ছে…');const url=await upCourseImg(d);db.courses.find(x=>x.id===id).img=url;save();toast('কোর্সের ছবি হালনাগাদ হয়েছে');render()}catch(e){console.error(e);toast('ছবি আপলোড ব্যর্থ — Firebase Storage চালু ও Rules ঠিক আছে কি না দেখুন')}}
+function wpGen(){const tp=val('w_tp').trim(),n=Math.max(1,+val('w_n')||3),mk=Math.max(1,+val('w_mk')||10);if(!tp)return toast('টপিক/অধ্যায় লিখুন');$('#w_prompt').value='তুমি একজন অভিজ্ঞ শিক্ষক। "'+tp+'" বিষয়ের উপর '+n+'টি লিখিত (রচনামূলক/সৃজনশীল) প্রশ্ন তৈরি করো। সর্বমোট নম্বর '+mk+', নম্বরগুলো প্রশ্নের মধ্যে ভাগ করে দাও। প্রতিটি প্রশ্নের জন্য: প্রশ্নের নির্দেশনা, প্রত্যাশিত উত্তরের মূল বিষয়বস্তু (পয়েন্ট আকারে) এবং নম্বর বিভাজন দাও। গণিত/বিজ্ঞানের সূত্র LaTeX-এ $...$ এর ভেতরে লেখো। শুধু প্রশ্নগুলো বাংলায় লেখো, কোনো ভূমিকা দিও না।';toast('প্রম্পট তৈরি হয়েছে')}
+function copyWp(){const ta=$('#w_prompt');if(!ta||!ta.value)return toast('আগে প্রম্পট তৈরি করুন');const ok=()=>toast('প্রম্পট কপি হয়েছে');if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(ok,()=>{ta.select();document.execCommand('copy');ok()});else{ta.select();document.execCommand('copy');ok()}}
+function saveBio(){const t=val('tb_t').trim();db.bio=t;save();toast(t?'শিক্ষকের পরিচয় প্রকাশিত হয়েছে':'পরিচয় মুছে ফেলা হয়েছে')}
+function popView(u){const ad=db.admin||{},b=db.bio||'',isA=u.role==='admin';
+const stu=isA?'':`<section class="pblk"><span class="plab">শিক্ষার্থী</span><div class="pwho">${avEl(u)}<div><div class="pname">${esc(u.name)}</div><div class="psub mono">${esc(u.id)}</div></div></div><div class="pgrid"><div><span>আইডি</span><b class="mono">${esc(u.id)}</b></div><div><span>শ্রেণি</span><b>${esc(u.cls)}</b></div><div><span>বিভাগ</span><b>${esc(u.grp)}</b></div><div><span>প্রতিষ্ঠান</span><b>${esc(u.sch||'—')}</b></div></div></section>`;
+const tch=`<section class="pblk"><span class="plab">শিক্ষক</span><div class="pwho"><div class="av">${esc(init(ad.name||'শি'))}</div><div><div class="pname">${esc(ad.name||'')}</div><div class="psub">${esc(ad.desig||'')}</div>${ad.inst?`<div class="psub">${esc(ad.inst)}</div>`:''}</div></div><div class="pbio">${b?esc(b):'<span class="mut">পরিচয় এখনো যোগ করা হয়নি।</span>'}</div></section>`;
+return `<div class="modal" onclick="if(event.target===this){S.pop=false;render()}"><div class="card w pop"><div class="row"><h3 style="margin:0">পরিচয়</h3><button class="xbtn" aria-label="বন্ধ" onclick="S.pop=false;render()">✕</button></div>${stu}${tch}</div></div>`}
+const NOTIF_DEF={exam:true,result:true};
+const notifPref=()=>Object.assign({},NOTIF_DEF,store.get('ma_notif')||{});
+function setNotif(k,v){const p=notifPref();p[k]=v;store.set('ma_notif',p);if(v&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>render());else render()}
+function note(t,b){try{new Notification(t,{body:b||''})}catch(e){}}
+function notifyCheck(u){if(u.role!=='student')return;const p=notifPref(),ok='Notification' in window&&Notification.permission==='granted',K=k=>'ma_n_'+u.id+'_'+k;
+const ex=db.exams.filter(e=>gOk(e,u)&&isLive(e)).map(e=>e.id),rs=db.results.filter(r=>r.sid===u.id&&(!r.w||r.w.got!=null)).map(r=>r.id);
+if(!store.get(K('init'))){store.set(K('e'),ex);store.set(K('r'),rs);store.set(K('init'),1);return}
+const se=new Set(store.get(K('e'))||[]),sr=new Set(store.get(K('r'))||[]);
+if(ok){if(p.exam)ex.filter(i=>!se.has(i)).forEach(i=>{const e=db.exams.find(x=>x.id===i);if(e)note('নতুন লাইভ পরীক্ষা',e.title)});
+if(p.result)rs.filter(i=>!sr.has(i)).forEach(i=>{const r=db.results.find(x=>x.id===i);if(r)note('ফলাফল প্রকাশিত হয়েছে',r.title)})}
+store.set(K('e'),[...new Set([...se,...ex])]);store.set(K('r'),[...new Set([...sr,...rs])])}
+function settingsView(u){const p=notifPref(),perm='Notification' in window?Notification.permission:'unsupported',ps={granted:'চালু আছে',denied:'ব্রাউজারে বন্ধ করা আছে',default:'এখনো অনুমতি দেওয়া হয়নি',unsupported:'এই ব্রাউজারে সমর্থিত নয়'}[perm];
+const tg=(k,t)=>`<label class="trow"><span>${t}</span><input type="checkbox" ${p[k]?'checked':''} onchange="setNotif('${k}',this.checked)"></label>`;
+const notif=u.role==='admin'?'':`<div class="pcard"><b>নোটিফিকেশন</b><p class="mut" style="margin:6px 0 8px">ব্রাউজার অনুমতি: ${ps}</p>${tg('exam','নতুন লাইভ পরীক্ষা')}${tg('result','ফলাফল প্রকাশ')}<p class="mut" style="margin:8px 0 0;font-size:.82rem">অ্যাপ খোলা থাকলে এই বিজ্ঞপ্তিগুলো দেখানো হবে।</p></div>`;
+return `<div class="modal" onclick="if(event.target===this){S.stg=false;render()}"><div class="card w"><div class="row"><h3 style="margin:0">সেটিংস</h3><button class="btn ghost sm" onclick="S.stg=false;render()">বন্ধ</button></div>
+<div class="pcard"><b>ভাষা / Language</b><div class="two" style="margin-top:8px"><button class="btn ${L==='bn'?'':'ghost'} blk" onclick="if(L!=='bn')toggleLang()">বাংলা</button><button class="btn ${L==='en'?'':'ghost'} blk" onclick="if(L!=='en')toggleLang()">English</button></div></div>
+<div class="pcard"><b>লগইন স্ট্যাটাস</b><p class="mut" style="margin:6px 0 0">${esc(u.name)} · ${u.role==='admin'?'অ্যাডমিন':'শিক্ষার্থী'} · <span class="mono">${esc(u.id||'')}</span></p><p style="margin:8px 0 0"><span class="badge free">● সক্রিয়</span> এই ডিভাইসে লগইন আছে</p></div>
+${notif}
+<div style="margin-top:14px"><button class="btn bad blk" onclick="S.stg=false;logout()">লগআউট</button></div></div></div>`}
+function bioView(){const b=db.bio||'',ad=db.admin||{};return `<div class="modal" onclick="if(event.target===this){S.bio=false;render()}"><div class="card w"><div class="row"><h3 style="margin:0">শিক্ষকের পরিচয়</h3><button class="btn ghost sm" onclick="S.bio=false;render()">বন্ধ</button></div><div class="row" style="justify-content:flex-start;gap:14px;margin-top:12px"><div class="av">${esc(init(ad.name||'শি'))}</div><div><h3 style="margin:0">${esc(ad.name||'')}</h3><span class="mut">${esc(ad.desig||'')}${ad.inst?'<br>'+esc(ad.inst):''}</span></div></div>${b?`<div class="wq" style="margin-top:14px">${esc(b)}</div>`:'<div class="empty" style="margin-top:14px">পরিচয় এখনো যোগ করা হয়নি।</div>'}</div></div>`}
+async function addCourse(){const t=val('k_t').trim(),subs=[...document.querySelectorAll('.k_s:checked')].map(x=>x.value),cl=val('k_c'),G=[['#2563EB','#0F172A'],['#7C3AED','#1E1B4B'],['#0891B2','#0F172A'],['#EA580C','#7C2D12']];
 if(!t)return toast('কোর্সের নাম দিন');if(!subs.length)return toast('কমপক্ষে একটি বিষয় বাছুন');
-db.courses.push({id:'c'+Date.now(),t,cls:cl,grp:val('k_g')||'All',batch:val('k_b').trim()||cl,price:Math.max(0,+val('k_p')||0),g:G[db.courses.length%4],f:['বিষয়: '+subs.join(', ')],subs,sub:subs[0]});save();toast('কোর্স তৈরি হয়েছে');render()}
+const kimg=S.kimg;S.kimg=null;let img='';if(kimg){try{img=await upCourseImg(kimg)}catch(e){console.error(e);toast('ছবি আপলোড হয়নি — কোর্স ছবি ছাড়াই তৈরি হয়েছে')}}db.courses.push({img,id:'c'+Date.now(),t,cls:cl,grp:val('k_g')||'All',batch:val('k_b').trim()||cl,price:Math.max(0,+val('k_p')||0),g:G[db.courses.length%4],f:['বিষয়: '+subs.join(', ')],subs,sub:subs[0]});save();toast('কোর্স তৈরি হয়েছে');render()}
 function setPrice(id){db.courses.find(c=>c.id===id).price=Math.max(0,+val('kp_'+id)||0);save();toast('মূল্য হালনাগাদ হয়েছে');render()}
 function delCourse(id){db.courses=db.courses.filter(c=>c.id!==id);save();render()}
 function addPromo(){const c=val('k_pc').trim().toUpperCase().replace(/\s+/g,''),t=val('k_pt'),v=+val('k_pv');
@@ -855,8 +961,8 @@ function coursesTab(){const ps=db.pays.slice().sort((a,b)=>b.at-a.at);
 return `<div class="card"><h3>নতুন কোর্স তৈরি</h3><label class="fl">কোর্সের নাম</label><input id="k_t">
 <div class="two"><div><label class="fl">টার্গেট শ্রেণি</label><select id="k_c" onchange="S.kc=this.value;$('#k_subs').innerHTML=ksubs()">${CLS.map(c=>`<option ${c===S.kc?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="fl">টার্গেট গ্রুপ</label><select id="k_g"><option value="All">All (সব)</option>${GRP.map(g=>`<option>${g}</option>`).join('')}</select></div></div>
 <label class="fl">ব্যাচ (ঐচ্ছিক)</label><input id="k_b" placeholder="যেমন SSC 2027"><label class="fl">অন্তর্ভুক্ত বিষয়</label><div id="k_subs" class="chips">${ksubs()}</div>
-<label class="fl">কোর্সের মূল্য (৳ BDT)</label><input id="k_p" type="number" min="0" value="1000"><div style="margin-top:12px"><button class="btn org blk" onclick="addCourse()">কোর্স তৈরি করুন</button></div></div>
-${sec('কোর্স তালিকা',db.courses.length?`<div class="g">${db.courses.map(c=>`<div class="card"><div class="row"><span class="tag">${esc(c.cls)} · ${esc(c.grp||'All')}</span><b class="mono">${tk(c.price)}</b></div><h3>${esc(c.t)}</h3><p class="mut" style="margin:0 0 8px">${esc((c.subs||[c.sub]).filter(Boolean).join(', '))}</p><div class="two"><input id="kp_${c.id}" type="number" min="0" value="${c.price}"><button class="btn ghost blk" onclick="setPrice('${c.id}')">মূল্য সংরক্ষণ</button></div><div style="margin-top:8px"><button class="btn bad blk" onclick="delCourse('${c.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty">কোনো কোর্স নেই।</div>')}
+<label class="fl">কোর্সের মূল্য (৳ BDT)</label><input id="k_p" type="number" min="0" value="1000"><label class="fl">কোর্সের ছবি (ঐচ্ছিক)</label><label class="fpick">🖼️ ছবি নির্বাচন করুন<input type="file" accept="image/*" hidden onchange="pickKimg(this)"></label><div id="k_prev">${S.kimg?`<img src="${S.kimg}" alt="" style="width:100%;border-radius:10px;margin-top:8px">`:''}</div><div style="margin-top:12px"><button class="btn org blk" onclick="addCourse()">কোর্স তৈরি করুন</button></div></div>
+${sec('কোর্স তালিকা',db.courses.length?`<div class="g">${db.courses.map(c=>`<div class="card">${c.img?`<img src="${esc(c.img)}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:8px">`:''}<div class="row"><span class="tag">${esc(c.cls)} · ${esc(c.grp||'All')}</span><b class="mono">${tk(c.price)}</b></div><h3>${esc(c.t)}</h3><p class="mut" style="margin:0 0 8px">${esc((c.subs||[c.sub]).filter(Boolean).join(', '))}</p><div class="two"><input id="kp_${c.id}" type="number" min="0" value="${c.price}"><button class="btn ghost blk" onclick="setPrice('${c.id}')">মূল্য সংরক্ষণ</button></div><label class="fpick" style="margin-top:8px">🖼️ ${c.img?'ছবি পরিবর্তন':'ছবি আপলোড'}<input type="file" accept="image/*" hidden onchange="setCourseImg('${c.id}',this)"></label><div style="margin-top:8px"><button class="btn bad blk" onclick="delCourse('${c.id}')">মুছুন</button></div></div>`).join('')}</div>`:'<div class="empty">কোনো কোর্স নেই।</div>')}
 ${sec('প্রোমো / ডিসকাউন্ট কোড',`<div class="card"><label class="fl">কোড (যেমন EID20)</label><input id="k_pc"><div class="two"><div><label class="fl">ধরন</label><select id="k_pt"><option value="pct">শতকরা (%)</option><option value="fix">নির্দিষ্ট (৳)</option></select></div><div><label class="fl">ছাড়ের পরিমাণ</label><input id="k_pv" type="number" min="1"></div></div><label class="fl">অফার ট্যাগ (যেমন ঈদ অফার)</label><input id="k_ptag"><div style="margin-top:12px"><button class="btn org blk" onclick="addPromo()">কোড যোগ করুন</button></div></div>
 <div class="g" style="margin-top:12px">${db.promos.map(x=>`<div class="card"><div class="row"><b class="mono">${esc(x.code)}</b><span class="badge">${x.type==='pct'?bn(x.v)+'%':tk(x.v)}</span></div><p class="mut" style="margin:0 0 8px">${esc(x.tag||'—')}</p><button class="btn bad sm" onclick="delPromo('${esc(x.code)}')">মুছুন</button></div>`).join('')}</div>`)}
 ${sec('পেমেন্ট সেটিংস',`<div class="card"><label class="fl">bKash নম্বর</label><input id="g_b" value="${esc(db.cfg.bkash)}"><label class="fl">Nagad নম্বর</label><input id="g_n" value="${esc(db.cfg.nagad)}"><p class="mut" style="margin:12px 0 0">ℹ️ পেমেন্টের পর কোর্স অ্যাডমিন অনুমোদনের পরেই চালু হবে।</p><div style="margin-top:12px"><button class="btn blk" onclick="saveCfg()">সংরক্ষণ</button></div></div>`)}
@@ -870,9 +976,15 @@ return `<div class="card"><h3>ক্লাস / পরীক্ষার রু�
 ${sec('প্রকাশিত রুটিন',l.length?`<div class="g">${l.map(r=>`<div class="card"><span class="tag">${esc(r.type)} · ${esc(r.cls)} · ${esc(r.grp||'All')}</span><h3 style="margin-top:8px">${esc(r.title)}</h3><p class="mut" style="margin:0 0 8px">${esc(r.d||'')} ${esc(r.t||'')}</p><button class="btn bad sm" onclick="delRoutine('${r.id}')">মুছুন</button></div>`).join('')}</div>`:'<div class="empty">কোনো রুটিন নেই।</div>')}`}
 const payStat=x=>{const l=db.pays.filter(p=>p.sid===x.id);return l.some(p=>p.status==='pending')?'পেন্ডিং':l.some(p=>p.status==='approved')?'পরিশোধিত':'—'};
 function adminResetStd(id){const x=db.users.find(u=>u.id===id);if(!x)return;const p=prompt(tr(x.name+' এর নতুন পাসওয়ার্ড দিন (কমপক্ষে ৪ অক্ষর):'));if(p===null)return;if(p.length<4)return toast('পাসওয়ার্ড খুব ছোট');x.pw=p;save();toast('পাসওয়ার্ড রিসেট হয়েছে')}
-function stuRows(){const q=(S.sq||'').trim().toLowerCase(),l=db.users.filter(x=>!q||[x.name,x.id,x.ct,x.cls,x.grp,x.cls+' '+x.grp].join(' ').toLowerCase().includes(q));
-return l.length?l.map(x=>`<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.ct)}</td><td>${esc(x.cls)}<br><span class="mut">${esc(x.grp)}</span></td><td>${esc(x.sch||'—')}</td><td>${esc(enr(x).map(o=>(db.courses.find(c=>c.id===o.cid)||{}).t).filter(Boolean).join(', ')||'—')}</td><td class="mono">${bn(db.results.filter(r=>r.sid===x.id).length)}</td><td>${payStat(x)}</td><td><button class="btn ghost sm" onclick="adminResetStd('${x.id}')">পাসওয়ার্ড রিসেট</button></td></tr>`).join(''):'<tr><td colspan="9" class="mut">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>'}
-function adminView(u){const at=S.atab==='import'?'create':S.atab,pw=db.results.filter(r=>r.w&&r.w.got==null).length;
+const toLocalIn=ms=>ms?new Date(ms-new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+function editExam(id){const e=db.exams.find(x=>x.id===id);if(!e)return;S.ed=id;S.cm='man';S.mq=e.qs.map(q=>({...q}));S.dr={title:e.title,cls:e.cls,grp:e.grp||'All',sub:e.subject,type:e.type,dur:String(e.dur),free:e.free?'1':'0',cid:e.cid||'',status:e.status,st:toLocalIn(e.st),en:toLocalIn(e.en),wq:e.wq||'',wm:String(e.wm||10),json:''};S.atab='create';render();scrollTo(0,0)}
+function cancelEdit(){S.ed=null;S.dr={};S.mq=[];render()}
+function scfBar(){return `<label class="fl">শ্রেণি অনুযায়ী দেখুন</label><select aria-label="শ্রেণি" style="margin-bottom:12px" onchange="S.scf=this.value;S.sv=null;render()"><option value="">সব শ্রেণি (All)</option>${CLS.map(c=>`<option value="${esc(c)}" ${S.scf===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`}
+function stuDetail(id){const s=db.users.find(x=>x.id===id);if(!s)return '';const rs=db.results.filter(r=>r.sid===id).sort((a,b)=>b.at-a.at);
+return `<div class="card" style="margin-bottom:12px"><div class="row"><h3 style="margin:0">${esc(s.name)} — পরীক্ষার বিবরণ</h3><button class="btn ghost sm" onclick="S.sv=null;render()">বন্ধ</button></div><p class="mut" style="margin:4px 0 10px">${esc(s.id)} · ${esc(s.cls)} · ${esc(s.grp)}</p>${rs.length?`<div class="scroll"><table style="min-width:520px"><tr><th>পরীক্ষা</th><th>বিষয়</th><th>তারিখ</th><th>নম্বর</th><th>মেরিট</th></tr>${rs.map(r=>{const ex=db.exams.find(e=>e.id===r.eid);return `<tr><td>${esc(r.title)}</td><td>${esc(ex?ex.subject:'—')}</td><td>${new Date(r.at).toLocaleDateString(L==='en'?'en-GB':'bn-BD')}</td><td class="mono">${bn(fin(r))}/${bn(r.total)}${pend(r)?' <span class="mut">(রিটেন বাকি)</span>':''}</td><td>${esc(rk(r))}</td></tr>`}).join('')}</table></div>`:'<div class="empty">এখনো কোনো পরীক্ষা দেননি।</div>'}</div>`}
+function stuRows(){const q=(S.sq||'').trim().toLowerCase(),l=db.users.filter(x=>(!S.scf||x.cls===S.scf)&&(!q||[x.name,x.id,x.ct,x.cls,x.grp,x.cls+' '+x.grp].join(' ').toLowerCase().includes(q)));
+return l.length?l.map(x=>`<tr class="clk" onclick="S.sv='${esc(x.id)}';render()"><td class="mono">${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.ct)}</td><td>${esc(x.cls)}<br><span class="mut">${esc(x.grp)}</span></td><td>${esc(x.sch||'—')}</td><td>${esc(enr(x).map(o=>(db.courses.find(c=>c.id===o.cid)||{}).t).filter(Boolean).join(', ')||'—')}</td><td class="mono">${bn(db.results.filter(r=>r.sid===x.id).length)}</td><td>${payStat(x)}</td><td><button class="btn ghost sm" onclick="event.stopPropagation();adminResetStd('${x.id}')">পাসওয়ার্ড রিসেট</button></td></tr>`).join(''):'<tr><td colspan="9" class="mut">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>'}
+function adminView(u){if(S.atab!=='create'&&S.atab!=='import'&&S.ed){S.ed=null;S.dr={};S.mq=[]}const at=S.atab==='import'?'create':S.atab,pw=db.results.filter(r=>r.w&&r.w.got==null).length;
 const t=[['create','পরীক্ষা তৈরি'],['exams','পরীক্ষা তালিকা'],['written','রিটেন খাতা মূল্যায়ন'+(pw?' ('+bn(pw)+')':'')],['lect','লেকচার শিট আপলোড'],['courses','কোর্স ও প্রাইসিং'],['routine','রুটিন (Class Routine)'],['students','শিক্ষার্থী তালিকা'],['profile','প্রোফাইল ও ব্র্যান্ডিং']];
 const tabs=`<div class="tabs" style="grid-template-columns:repeat(2,1fr);margin-top:16px">${t.map(x=>`<button class="${at===x[0]?'on':''}" onclick="${at==='create'?'grab();':''}S.atab='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`;let b='';
 if(at==='create')b=createTab();
@@ -881,9 +993,10 @@ if(at==='written')b=writtenTab();
 if(at==='lect')b=lectTab();
 if(at==='courses')b=coursesTab();
 if(at==='routine')b=routineTab();
-if(at==='students')b=`<input id="s_q" placeholder="নাম, আইডি, ফোন বা শ্রেণি দিয়ে খুঁজুন" value="${esc(S.sq||'')}" oninput="S.sq=this.value;$('#stu_b').innerHTML=stuRows()" style="margin-bottom:12px"><div class="card scroll"><table style="min-width:980px"><tr><th>আইডি</th><th>নাম</th><th>ফোন / ইমেইল</th><th>শ্রেণি ও গ্রুপ</th><th>স্কুল / কলেজ</th><th>এনরোলড কোর্স</th><th>সম্পন্ন পরীক্ষা</th><th>পেমেন্ট</th><th>রিসেট</th></tr><tbody id="stu_b">${stuRows()}</tbody></table></div>`;
-if(at==='profile')b=`<div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="av">${esc(init(u.name))}</div><div><h3 style="margin:0">${esc(u.name)}</h3><span class="mut">${esc(u.desig)}<br>${esc(u.inst)}</span></div></div>
+if(at==='students')b=`${scfBar()}<input id="s_q" placeholder="নাম, আইডি, ফোন বা শ্রেণি দিয়ে খুঁজুন" value="${esc(S.sq||'')}" oninput="S.sq=this.value;$('#stu_b').innerHTML=stuRows()" style="margin-bottom:12px">${S.sv?stuDetail(S.sv):''}<div class="card scroll"><table style="min-width:980px"><tr><th>আইডি</th><th>নাম</th><th>ফোন / ইমেইল</th><th>শ্রেণি ও গ্রুপ</th><th>স্কুল / কলেজ</th><th>এনরোলড কোর্স</th><th>সম্পন্ন পরীক্ষা</th><th>পেমেন্ট</th><th>রিসেট</th></tr><tbody id="stu_b">${stuRows()}</tbody></table></div>`;
+if(at==='profile')b=`<div class="row" style="justify-content:flex-end"><button class="gear" aria-label="সেটিংস" title="সেটিংস" onclick="S.stg=true;render()">⚙️</button></div><div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="av">${esc(init(u.name))}</div><div><h3 style="margin:0">${esc(u.name)}</h3><span class="mut">${esc(u.desig)}<br>${esc(u.inst)}</span></div></div>
 <label class="fl">নাম</label><input id="m_n" value="${esc(u.name)}"><label class="fl">পদবি</label><input id="m_d" value="${esc(u.desig)}"><label class="fl">ইমেইল / ফোন</label><input id="m_e" value="${esc(u.email)}"><label class="fl">নতুন পাসওয়ার্ড (ঐচ্ছিক)</label><input id="m_p" type="password"><div style="margin-top:14px"><button class="btn blk" onclick="saveAdmin()">সংরক্ষণ করুন</button></div></div>
+<div class="card" style="margin-top:14px"><h3>শিক্ষকের পরিচয় (Bio)</h3><p class="mut">এটি শিক্ষার্থীদের প্যানেলে 🎓 আইকনে দেখাবে।</p><textarea id="tb_t" class="sm" style="min-height:160px">${esc(db.bio||'')}</textarea><div style="margin-top:12px"><button class="btn org blk" onclick="saveBio()">পরিচয় প্রকাশ করুন</button></div></div>
 <div class="card" style="margin-top:14px"><h3>পাসওয়ার্ড রিকভারি কী</h3><p class="mut">পাসওয়ার্ড ভুলে গেলে লগইন পেজের "পাসওয়ার্ড ভুলে গেছেন?" থেকে এই কী দিয়ে রিসেট করা যায়।</p><button class="btn ghost" onclick="newRk()">নতুন রিকভারি কী তৈরি করুন</button></div><div class="card" style="margin-top:14px"><h3>প্রতিষ্ঠানের ব্র্যান্ডিং</h3><div class="row" style="justify-content:flex-start;gap:12px">${logoEl()}<span class="mut">বর্তমান লোগো</span></div><label class="fl">প্রতিষ্ঠানের নাম</label><input id="b_n" value="${esc(db.brand.name)}"><label class="fl">সাবটাইটেল / ইংরেজি নাম</label><input id="b_s" value="${esc(db.brand.sub)}"><label class="fl">লোগো আপলোড</label><input type="file" accept="image/*" onchange="upLogo(this)"><div class="two" style="margin-top:14px"><button class="btn blk" onclick="saveBrand()">নাম সংরক্ষণ</button><button class="btn ghost blk" onclick="resetLogo()">লোগো রিসেট</button></div></div>`;
 return `<h2 style="margin-bottom:0">অ্যাডমিন প্যানেল</h2><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost sm" onclick="enterDemo()">শিক্ষার্থী ডেমো হিসেবে প্রবেশ করুন</button></div>${tabs}<div style="margin-top:14px">${b}</div>`}
 /* ---------- render ---------- */
@@ -909,7 +1022,8 @@ P=Array.from({length:Math.round(Math.min(46,Math.max(16,W*H/26000)))},()=>({x:Ma
 G=Array.from({length:Math.round(Math.min(14,Math.max(6,W/110)))},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*.25+.12,f:Math.random()*14+14,g:GL[i%GL.length]}));th();if(rm.matches)frame()}
 function atom(cx,cy,R){x.save();x.translate(cx,cy);x.lineWidth=1;for(let k=0;k<3;k++){x.save();x.rotate(k*Math.PI/3+t*.1);x.strokeStyle='rgba('+C()+','+(dk?.3:.22)+')';x.beginPath();x.ellipse(0,0,R,R*.36,0,0,7);x.stroke();const q=t*(1+k*.35)+k*2;x.fillStyle='rgba('+C()+','+(dk?.85:.6)+')';x.beginPath();x.arc(Math.cos(q)*R,Math.sin(q)*R*.36,2.6,0,7);x.fill();x.restore()}x.fillStyle='rgba(249,115,22,.75)';x.beginPath();x.arc(0,0,3.5,0,7);x.fill();x.restore()}
 function dna(cx){for(let y=0;y<=H;y+=16){const ph=y/60+t*1.2,a=Math.sin(ph)*26,z=Math.cos(ph);x.strokeStyle='rgba('+C()+','+(.1+.08*Math.abs(z))+')';x.beginPath();x.moveTo(cx+a,y);x.lineTo(cx-a,y);x.stroke();x.fillStyle='rgba('+C()+','+(.35+.3*z)+')';x.beginPath();x.arc(cx+a,y,2.2+z,0,7);x.fill();x.fillStyle='rgba(249,115,22,'+(.3-.25*z)+')';x.beginPath();x.arc(cx-a,y,2.2-z,0,7);x.fill()}}
-function frame(){t+=.012;if(++n%120===0)th();x.clearRect(0,0,W,H);
+function neb(){for(let k=0;k<2;k++){const cx=W*(k?.8:.2)+Math.sin(t*.25+k*2)*W*.06,cy=H*(k?.25:.75)+Math.cos(t*.2+k)*H*.05,R=Math.max(W,H)*.45,g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,'rgba('+(k?'249,115,22':C())+','+(dk?.07:.04)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}}
+function frame(){t+=.012;if(++n%120===0)th();x.clearRect(0,0,W,H);neb();
 const sy=(t*60)%(H+240)-120,g=x.createLinearGradient(0,sy-60,0,sy+60);g.addColorStop(0,'rgba('+C()+',0)');g.addColorStop(.5,'rgba('+C()+','+(dk?.08:.05)+')');g.addColorStop(1,'rgba('+C()+',0)');x.fillStyle=g;x.fillRect(0,sy-60,W,120);
 dna(W-(W>700?64:30));if(W>900)dna(64);atom(W*.1+Math.sin(t*.4)*14,H*.82,W>700?48:34);atom(W*.86,H*.18+Math.cos(t*.3)*12,W>700?40:28);
 x.textAlign='center';for(const q of G){q.y-=q.s;if(q.y<-30){q.y=H+30;q.x=Math.random()*W}x.font=q.f+'px Inter,sans-serif';x.fillStyle='rgba('+C()+','+(dk?.14:.1)+')';x.fillText(q.g,q.x+Math.sin(t+q.f)*8,q.y)}
@@ -923,6 +1037,7 @@ setInterval(tick,1000);render();
 /* Firebase (CDN) — ডেটা Firestore-এর qsc কালেকশনে রাখা হয়, প্রতিটি ডকুমেন্ট = db-এর একটি অংশ (users, pays, enrol ...) */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC8XWP1URM1r8WX9dTC5bPVTUjPuAQTlhA",
@@ -935,6 +1050,8 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const fs = getFirestore(app), col = collection(fs, "qsc");
+const stg = getStorage(app);
+window.fbUpload = async function (path, dataUrl) { const r = ref(stg, path); await uploadString(r, dataUrl, "data_url"); return getDownloadURL(r); };
 const base = {};            // প্রতিটি অংশের সর্বশেষ সিঙ্ক হওয়া JSON
 let ready = false, remoteEmpty = false;
 
